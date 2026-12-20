@@ -37,8 +37,6 @@ This is the topic that they helped me in: www.avrfreaks.net/s/topic/a5CV40000003
     r14: The current ADC button that was detected as pressed.
     I.e. the output from getCurrentADCButton.
 	
-	NOTE: This function was translated by hand from a C function, and will much likely be easier
-	to understand if you look at the C function that it was translated from. See
     */
     update_button_states:
         // Calling conventions

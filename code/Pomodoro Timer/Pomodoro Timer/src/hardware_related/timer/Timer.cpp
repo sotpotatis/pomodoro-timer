@@ -1,6 +1,7 @@
 #include "../../../include/hardware_related/timer/Timer.hpp"
 #include "../../../include/hardware_related/timer/TimerNotifiable.hpp"
 #include "../../../include/hardware_related/timer/timer_utilities.h"
+#include <avr/interrupt.h>
 
 Timer::Timer(): number_of_timer_subscriptions(0), has_unacknowledged_tick(false) {};
 
@@ -58,4 +59,5 @@ void Timer::unsubscribe_from_periodic_callbacks(const TimerNotifiable& object_to
 
 void Timer::initialize_hardware(){
 	set_up_timer_in_ctc_mode(1, TICKS_PER_MS, TIMER_PRESCALER_VALUE, 1);
+	sei();
 };

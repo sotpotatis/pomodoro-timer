@@ -14,6 +14,10 @@ src\application_related\system.cpp
 
 src\hardware_related\adc\adc_utilities.S
 
+src\hardware_related\buttons\ButtonEventNotifier\ButtonEventNotifier.cpp
+
+src\hardware_related\buttons\ButtonReader.cpp
+
 src\hardware_related\buttons\button_multiplexing.S
 
 src\hardware_related\eeprom\eeprom_utilities.S

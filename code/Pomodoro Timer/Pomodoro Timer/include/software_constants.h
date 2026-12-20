@@ -19,8 +19,8 @@
 		#define RUN_TIMER_TEST 0
 		// ===== ADC Button press detection constants =====
 		// Button press detection is done via ADC, by sampling the ADC every n ms.
-		#define ADC_SAMPLE_RATE 5 // The millisecond delay between each ADC sample. Must be >= 1ms due to how the code currently works
-		#define ADC_PRESCALER_VALUE 7 // The prescaler to use for the ADC. Defaults to 7 (1/128 prescaler
+		#define BUTTON_SAMPLE_RATE_MS 5 // The millisecond delay between each ADC sample. Must be >= 1ms due to how the code currently works
+		#define ADC_PRESCALER_VALUE 7 // The prescaler to use for the ADC. Defaults to 7 (1/128 prescaler)
 		// There are two different press types that can be detected:
 		// (1) TAPPED - A "quick" clickety click on the button.
 		// (2) HELD - When the user holds down the button
@@ -34,4 +34,6 @@
 		// A button is declared tapped if it has been declared debounced = true for **maximum** TAP_SAMPLE_LIMIT number of
 		// ADC samples.
 		#define TAP_SAMPLE_LIMIT 80
+		// ==== Charlieplexing Constants ====
+		#define LEDS_REFRESH_RATE_MS 1000
 #endif

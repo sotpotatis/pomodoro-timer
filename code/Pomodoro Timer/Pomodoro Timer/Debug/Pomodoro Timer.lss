@@ -3,31 +3,31 @@ Pomodoro Timer.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         000005a8  00000000  00000000  00000094  2**1
+  0 .text         00000b10  00000000  00000000  00000094  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  1 .data         00000010  00800060  000005a8  0000063c  2**0
+  1 .data         00000024  00800060  00000b10  00000ba4  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .bss          0000003f  00800070  00800070  0000064c  2**0
+  2 .bss          0000003f  00800084  00800084  00000bc8  2**0
                   ALLOC
-  3 .comment      00000030  00000000  00000000  0000064c  2**0
+  3 .comment      00000030  00000000  00000000  00000bc8  2**0
                   CONTENTS, READONLY
-  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  0000067c  2**2
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000bf8  2**2
                   CONTENTS, READONLY
-  5 .debug_aranges 000001a8  00000000  00000000  000006b8  2**3
+  5 .debug_aranges 00000270  00000000  00000000  00000c38  2**3
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_info   000023ae  00000000  00000000  00000860  2**0
+  6 .debug_info   0000394e  00000000  00000000  00000ea8  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_abbrev 00000fbf  00000000  00000000  00002c0e  2**0
+  7 .debug_abbrev 00001610  00000000  00000000  000047f6  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_line   0000132a  00000000  00000000  00003bcd  2**0
+  8 .debug_line   000022ea  00000000  00000000  00005e06  2**0
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_frame  00000328  00000000  00000000  00004ef8  2**2
+  9 .debug_frame  00000498  00000000  00000000  000080f0  2**2
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_str    00000d96  00000000  00000000  00005220  2**0
+ 10 .debug_str    0000146b  00000000  00000000  00008588  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_loc    000009ee  00000000  00000000  00005fb6  2**0
+ 11 .debug_loc    00001013  00000000  00000000  000099f3  2**0
                   CONTENTS, READONLY, DEBUGGING
- 12 .debug_ranges 00000100  00000000  00000000  000069a4  2**0
+ 12 .debug_ranges 00000168  00000000  00000000  0000aa06  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -42,7 +42,7 @@ Disassembly of section .text:
    c:	30 c0       	rjmp	.+96     	; 0x6e <__bad_interrupt>
    e:	2f c0       	rjmp	.+94     	; 0x6e <__bad_interrupt>
   10:	2e c0       	rjmp	.+92     	; 0x6e <__bad_interrupt>
-  12:	d2 c0       	rjmp	.+420    	; 0x1b8 <__vector_9>
+  12:	70 c1       	rjmp	.+736    	; 0x2f4 <__vector_9>
   14:	2c c0       	rjmp	.+88     	; 0x6e <__bad_interrupt>
   16:	2b c0       	rjmp	.+86     	; 0x6e <__bad_interrupt>
   18:	2a c0       	rjmp	.+84     	; 0x6e <__bad_interrupt>
@@ -52,7 +52,7 @@ Disassembly of section .text:
   20:	26 c0       	rjmp	.+76     	; 0x6e <__bad_interrupt>
 
 00000022 <__ctors_start>:
-  22:	29 01       	movw	r4, r18
+  22:	e8 01       	movw	r28, r16
 
 00000024 <__ctors_end>:
   24:	11 24       	eor	r1, r1
@@ -66,18 +66,18 @@ Disassembly of section .text:
   30:	10 e0       	ldi	r17, 0x00	; 0
   32:	a0 e6       	ldi	r26, 0x60	; 96
   34:	b0 e0       	ldi	r27, 0x00	; 0
-  36:	e8 ea       	ldi	r30, 0xA8	; 168
-  38:	f5 e0       	ldi	r31, 0x05	; 5
+  36:	e0 e1       	ldi	r30, 0x10	; 16
+  38:	fb e0       	ldi	r31, 0x0B	; 11
   3a:	02 c0       	rjmp	.+4      	; 0x40 <__SREG__+0x1>
   3c:	05 90       	lpm	r0, Z+
   3e:	0d 92       	st	X+, r0
-  40:	a0 37       	cpi	r26, 0x70	; 112
+  40:	a4 38       	cpi	r26, 0x84	; 132
   42:	b1 07       	cpc	r27, r17
   44:	d9 f7       	brne	.-10     	; 0x3c <__do_copy_data+0xc>
 
 00000046 <__do_clear_bss>:
   46:	20 e0       	ldi	r18, 0x00	; 0
-  48:	a0 e7       	ldi	r26, 0x70	; 112
+  48:	a4 e8       	ldi	r26, 0x84	; 132
   4a:	b0 e0       	ldi	r27, 0x00	; 0
   4c:	01 c0       	rjmp	.+2      	; 0x50 <.do_clear_bss_start>
 
@@ -85,7 +85,7 @@ Disassembly of section .text:
   4e:	1d 92       	st	X+, r1
 
 00000050 <.do_clear_bss_start>:
-  50:	af 3a       	cpi	r26, 0xAF	; 175
+  50:	a3 3c       	cpi	r26, 0xC3	; 195
   52:	b2 07       	cpc	r27, r18
   54:	e1 f7       	brne	.-8      	; 0x4e <.do_clear_bss_loop>
 
@@ -96,1159 +96,2374 @@ Disassembly of section .text:
   5c:	03 c0       	rjmp	.+6      	; 0x64 <__do_global_ctors+0xe>
   5e:	21 97       	sbiw	r28, 0x01	; 1
   60:	fe 01       	movw	r30, r28
-  62:	9a d2       	rcall	.+1332   	; 0x598 <__tablejump2__>
+  62:	4e d5       	rcall	.+2716   	; 0xb00 <__tablejump2__>
   64:	c1 31       	cpi	r28, 0x11	; 17
   66:	d1 07       	cpc	r29, r17
   68:	d1 f7       	brne	.-12     	; 0x5e <__do_global_ctors+0x8>
-  6a:	cb d0       	rcall	.+406    	; 0x202 <main>
-  6c:	9b c2       	rjmp	.+1334   	; 0x5a4 <_exit>
+  6a:	69 d1       	rcall	.+722    	; 0x33e <main>
+  6c:	4f c5       	rjmp	.+2718   	; 0xb0c <_exit>
 
 0000006e <__bad_interrupt>:
   6e:	c8 cf       	rjmp	.-112    	; 0x0 <__vectors>
 
-00000070 <CHARLIEPLEXING_PIN_STATES>:
-  70:	10 01       	movw	r2, r0
-  72:	20 02       	muls	r18, r16
-  74:	30 03       	mulsu	r19, r16
-  76:	21 12       	cpse	r2, r17
-  78:	31 13       	cpse	r19, r17
-  7a:	32 23       	and	r19, r18
-  7c:	43 34       	cpi	r20, 0x43	; 67
-  7e:	42 24       	eor	r4, r2
+00000070 <set_up_adc>:
+	r16: The ADC prescaler selection value, i.e. controls the relationship between how often (in fractions of clock cycles) to read the ADC.
+	A 3-bit value- i.e. 111 for a 1/128 ADC prescaler division factor.
+    */
+    set_up_adc:
+		// Mask inputs
+		andi r24, 0x7
+  70:	87 70       	andi	r24, 0x07	; 7
+		andi r22, 0x1
+  72:	61 70       	andi	r22, 0x01	; 1
+		andi r20, 0x1
+  74:	41 70       	andi	r20, 0x01	; 1
+		andi r18, 0x1
+  76:	21 70       	andi	r18, 0x01	; 1
+		andi r16, 0x7
+  78:	07 70       	andi	r16, 0x07	; 7
+        // Note that quotes are from the datasheet
+        // Ensure PRADC = 0: "Writing a logic one to this bit shuts down the ADC"
+        cbi PRR, 0
+  7a:	00 98       	cbi	0x00, 0	; 0
+        // Enable ADC by setting ADCEN = 1 "Writing this bit to one enables the ADC"
+        sbi ADCSRA, 7
+  7c:	37 9a       	sbi	0x06, 7	; 6
+		// Check if interrupts should be enabled
+		// Interrupts are controlled using the bit 3 in ADSCRA.
+		cpi r18, 0
+  7e:	20 30       	cpi	r18, 0x00	; 0
+		breq noInterrupts
+  80:	11 f0       	breq	.+4      	; 0x86 <noInterrupts>
+		sbi ADCSRA, 3
+  82:	33 9a       	sbi	0x06, 3	; 6
+		rjmp setVoltageReference
+  84:	01 c0       	rjmp	.+2      	; 0x88 <setVoltageReference>
 
-00000080 <loadPinMask>:
+00000086 <noInterrupts>:
+		noInterrupts:
+			cbi ADCSRA, 3
+  86:	33 98       	cbi	0x06, 3	; 6
+
+00000088 <setVoltageReference>:
+		setVoltageReference:
+			// Set the internal voltage reference by clearing REFS[1:0] bits in ADMUX
+			// (which select the voltage reference)
+			in r19, ADMUX
+  88:	37 b1       	in	r19, 0x07	; 7
+			andi r19, 0x3F
+  8a:	3f 73       	andi	r19, 0x3F	; 63
+			// Set the ADC auto trigger source, i.e. when new readings are triggered
+			// These operations all work with ADTS bits, which are
+			// the lower 3 bits of the ADCSRB register.
+			// Read ADCSRB into r18
+			in r18, ADCSRB 
+  8c:	23 b1       	in	r18, 0x03	; 3
+			// Check if the result should be left adjusted or not
+			cpi r20, 0
+  8e:	40 30       	cpi	r20, 0x00	; 0
+			breq noLeftAdjust
+  90:	11 f0       	breq	.+4      	; 0x96 <noLeftAdjust>
+			// If left adjust, we should set ADLAR (bit 4 in ADCSRB) to 1.
+			// Else it should be 0.
+			ori r18, 0x10
+  92:	20 61       	ori	r18, 0x10	; 16
+			rjmp checkADCAutoTriggerSource
+  94:	01 c0       	rjmp	.+2      	; 0x98 <checkADCAutoTriggerSource>
+
+00000096 <noLeftAdjust>:
+			noLeftAdjust:
+				andi r18, 0xEF
+  96:	2f 7e       	andi	r18, 0xEF	; 239
+
+00000098 <checkADCAutoTriggerSource>:
+			checkADCAutoTriggerSource:
+				// Check what auto trigger shource that the user has selected
+				// 0 = free running mode
+				cpi r22, 0
+  98:	60 30       	cpi	r22, 0x00	; 0
+				breq freeRunningMode
+  9a:	09 f0       	breq	.+2      	; 0x9e <freeRunningMode>
+				// else: no auto trigger source selected
+				rjmp setADCAutoTriggerSource
+  9c:	02 c0       	rjmp	.+4      	; 0xa2 <setADCAutoTriggerSource>
+
+0000009e <freeRunningMode>:
+				freeRunningMode:
+					andi r18, 0xF8 // Free running mode has all the ADTS bits set to 0.
+  9e:	28 7f       	andi	r18, 0xF8	; 248
+					rjmp setADCAutoTriggerSource
+  a0:	00 c0       	rjmp	.+0      	; 0xa2 <setADCAutoTriggerSource>
+
+000000a2 <setADCAutoTriggerSource>:
+				setADCAutoTriggerSource:
+					out ADCSRB, r18
+  a2:	23 b9       	out	0x03, r18	; 3
+			// --- Done setting ADC auto trigger source --
+			// --- Ensure the requested ADC pin is set to an input pin ---
+			PUSH r24
+  a4:	8f 93       	push	r24
+			PUSH r19
+  a6:	3f 93       	push	r19
+			PUSH r16
+  a8:	0f 93       	push	r16
+			/* r25=<mask of PA pins to set to inputs>
+			r24=0 (as we do not want to modify any B pin)
+			r22=0 to mark setting as inputs.
+			r20=0 to mark that we want to change the pin direction (the DDRA/B register)
+			*/
+			ldi r25, 1
+  aa:	91 e0       	ldi	r25, 0x01	; 1
+
+000000ac <untilFullyShifted>:
+			// left shift the 1 as many times as its pin number. This is because this function accepts
+			// a pin number (0-7) while the setPinStates function use a pin mask.
+			// This is not very clean, however, it has to be done, as the ADMUX has one way of providing the
+			// pin number to use (this is what this function tries to mimic), and the DDRX/PORTX registers have another.
+			untilFullyShifted:
+				lsl r25
+  ac:	99 0f       	add	r25, r25
+				dec r24
+  ae:	8a 95       	dec	r24
+				brne untilFullyShifted
+  b0:	e9 f7       	brne	.-6      	; 0xac <untilFullyShifted>
+
+			// See comment above for these three settings
+			ldi r22, 0
+  b2:	60 e0       	ldi	r22, 0x00	; 0
+			ldi r20, 0
+  b4:	40 e0       	ldi	r20, 0x00	; 0
+			rcall set_pin_states
+  b6:	d9 d0       	rcall	.+434    	; 0x26a <set_pin_states>
+			POP r16
+  b8:	0f 91       	pop	r16
+			POP r19
+  ba:	3f 91       	pop	r19
+			POP r24
+  bc:	8f 91       	pop	r24
+			// --- Done ensuring ADC pin is input --
+			// Set the ADC channel that is to be used by clearing
+			// the MUX0-5 bits in ADMUX, then OR:ing with the wanted pin to read ADC values from.
+			andi r19, 0xC0 // Clear bits 5-0 (MUX5-MUX0)
+  be:	30 7c       	andi	r19, 0xC0	; 192
+			or r19, r24 // Set the pin to use
+  c0:	38 2b       	or	r19, r24
+			// Write the new ADMUX values
+			out ADMUX, r19
+  c2:	37 b9       	out	0x07, r19	; 7
+			// 
+			// Now set the ADC prescaler value (the lower 3 bits of ADCSRA)
+			in r19, ADCSRA
+  c4:	36 b1       	in	r19, 0x06	; 6
+			andi r19, 0xF8
+  c6:	38 7f       	andi	r19, 0xF8	; 248
+			or r19, r16
+  c8:	30 2b       	or	r19, r16
+			// Finally, we want to write the ADATE bit to 1 to actually enable ADC auto triggering
+			// ...aaaand set the ADSC bit to start the ADC conversion (ADSC=ADCStartConversion)
+			// These are bits 5 and 6 in the ADSCRA register respectively.
+			ori r19, 0x60
+  ca:	30 66       	ori	r19, 0x60	; 96
+			out ADCSRA, r19
+  cc:	36 b9       	out	0x06, r19	; 6
+			ret
+  ce:	08 95       	ret
+
+000000d0 <clear_adc_interrupts>:
+
+	/* Clears any ADC interrupt, i.e. acknowledges the interrupt flag for ADC interrupts. */
+	clear_adc_interrupts:
+		sbi ADCSRA, 4
+  d0:	34 9a       	sbi	0x06, 4	; 6
+		ret
+  d2:	08 95       	ret
+
+000000d4 <read_current_adc_value>:
+
+	/* Reads the ADC ADCH data register and returns the read value in r24. 
+	NOTE: This function only works if ADLAR = 1, i.e. if the ADC result is set to be left adjusted.
+	If you have ADLAR = 0, then you need another function which reads ADCL before ADCH.*/
+	read_current_adc_value:
+		in r24, ADCH
+  d4:	85 b1       	in	r24, 0x05	; 5
+		ret
+  d6:	08 95       	ret
+
+000000d8 <wait_for_interrupts>:
+
+  /* Waits for interrupts from the processor. */
+   wait_for_interrupts:
+		sleep
+  d8:	88 95       	sleep
+  da:	08 95       	ret
+
+000000dc <ADC_STATES>:
+  dc:	e6 b4       	in	r14, 0x26	; 38
+  de:	7b 46       	sbci	r23, 0x6B	; 107
+  e0:	19 00       	.word	0x0019	; ????
+
+000000e2 <update_button_states>:
+    I.e. the output from getCurrentADCButton.
+	
+    */
+    update_button_states:
+        // Calling conventions
+        PUSH r17
+  e2:	1f 93       	push	r17
+        PUSH r16
+  e4:	0f 93       	push	r16
+        PUSH r14
+  e6:	ef 92       	push	r14
+        PUSH r13
+  e8:	df 92       	push	r13
+        PUSH r12
+  ea:	cf 92       	push	r12
+        PUSH r11
+  ec:	bf 92       	push	r11
+        PUSH r10
+  ee:	af 92       	push	r10
+        PUSH r9
+  f0:	9f 92       	push	r9
+        PUSH r8
+  f2:	8f 92       	push	r8
+		// We need to use r16 and r17 with ldi instructions so swap r17-16 (input argument *buttonHeld with r13-r12)
+		mov r13, r17
+  f4:	d1 2e       	mov	r13, r17
+		mov r12, r16
+  f6:	c0 2e       	mov	r12, r16
+        // Same with r18 and r19
+        mov r11, r19
+  f8:	b3 2e       	mov	r11, r19
+		mov r10, r18
+  fa:	a2 2e       	mov	r10, r18
+        ldi r17, 0 // Index counter
+  fc:	10 e0       	ldi	r17, 0x00	; 0
+        ldi r16, 5 // Loop should count to 5
+  fe:	05 e0       	ldi	r16, 0x05	; 5
+		ldi r19, 1 // Constant 1
+ 100:	31 e0       	ldi	r19, 0x01	; 1
+        dec r14 // Decrement currentADCButton with 1,
+ 102:	ea 94       	dec	r14
+
+00000104 <for_updateButtonStates>:
+        // as index 0 in the lists we will iterate over corresponds to
+        // button 1.
+        for_updateButtonStates: // For each index 0-4 in lists
+            // Load buttonCounts address into Z register
+            mov ZH, r25
+ 104:	f9 2f       	mov	r31, r25
+            mov ZL, r24
+ 106:	e8 2f       	mov	r30, r24
+            ld r9, Z // Load value buttonCounts[i]
+ 108:	90 80       	ld	r9, Z
+            // Load buttonDebounced address into X register
+            mov XH, r21
+ 10a:	b5 2f       	mov	r27, r21
+            mov XL, r20
+ 10c:	a4 2f       	mov	r26, r20
+			// Increase the buttonCounts variable for the button
+            // which was declared as pressed.
+            // Decrease the buttonCount for all other buttons.
+            cp r17, r14
+ 10e:	1e 15       	cp	r17, r14
+            brne currentButtonNotDetected
+ 110:	41 f4       	brne	.+16     	; 0x122 <currentButtonNotDetected>
+            // If current button was detected as pressed
+                // If pressed: if buttonCounts[i] < DEBOUNCE_SAMPLE_LIMIT --> increase buttonCounts[i]
+                // else set buttonDebounced[i] = 1
+                ldi r18, DEBOUNCE_SAMPLE_LIMIT
+ 112:	2d e0       	ldi	r18, 0x0D	; 13
+                cp r9, r18
+ 114:	92 16       	cp	r9, r18
+                brlo increaseButtonCounts
+ 116:	10 f0       	brcs	.+4      	; 0x11c <increaseButtonCounts>
+                // Else: if buttonCounts[i] >= DEBOUNCE_SAMPLE_LIMIT
+                st X, r19 // Set buttonDebounced[i] = 1
+ 118:	3c 93       	st	X, r19
+                rjmp doHoldDetection
+ 11a:	09 c0       	rjmp	.+18     	; 0x12e <doHoldDetection>
+
+0000011c <increaseButtonCounts>:
+                // If buttonCounts[i] < DEBOUNCE_SAMPLE_LIMIT
+                increaseButtonCounts:
+                    inc r9
+ 11c:	93 94       	inc	r9
+                    // Write back new buttonCounts value
+                    st Z, r9
+ 11e:	90 82       	st	Z, r9
+                    rjmp doHoldDetection
+ 120:	06 c0       	rjmp	.+12     	; 0x12e <doHoldDetection>
+
+00000122 <currentButtonNotDetected>:
+            // Else: If current button was not detected as pressed
+            currentButtonNotDetected:
+                // If buttonCounts[i] > 0: decrease button count
+                cp r9, r1
+ 122:	91 14       	cp	r9, r1
+                breq resetDebounced
+ 124:	19 f0       	breq	.+6      	; 0x12c <resetDebounced>
+                // Decrease buttonCounts[i] by 1
+                dec r9
+ 126:	9a 94       	dec	r9
+                st Z, r9
+ 128:	90 82       	st	Z, r9
+                rjmp doHoldDetection
+ 12a:	01 c0       	rjmp	.+2      	; 0x12e <doHoldDetection>
+
+0000012c <resetDebounced>:
+                // Else, if buttonCounts[i] = 0, reset debounced flag
+                // (i.e set buttonDebounced[i]=0)
+                resetDebounced:
+                    st X, r1
+ 12c:	1c 92       	st	X, r1
+
+0000012e <doHoldDetection>:
+            doHoldDetection:
+                // Perform hold detection for any button that was debounced
+                ld r8, X // Load value buttonDebounced[i]
+ 12e:	8c 90       	ld	r8, X
+                // Load debouncedCounts[i] into Z register
+                // The Z register was used for buttonCounts[i] above
+                mov ZH, r23
+ 130:	f7 2f       	mov	r31, r23
+                mov ZL, r22
+ 132:	e6 2f       	mov	r30, r22
+                ld r9, Z // Load value debouncedCounts[i]
+ 134:	90 80       	ld	r9, Z
+                cp r8, r19
+ 136:	83 16       	cp	r8, r19
+                brne ifNotDebounced
+ 138:	61 f4       	brne	.+24     	; 0x152 <ifNotDebounced>
+                // if buttonDebounced[i]
+                    // Perform very similar logic as around "increaseButtonCounts"
+                    // and a few lines above, (see further up in the code) but instead for
+                    // debouncedCounts 
+                    ldi r18, HOLD_SAMPLE_LIMIT
+ 13a:	26 e9       	ldi	r18, 0x96	; 150
+                    cp r9, r18
+ 13c:	92 16       	cp	r9, r18
+                    brlo increaseDebouncedCount
+ 13e:	08 f0       	brcs	.+2      	; 0x142 <increaseDebouncedCount>
+                    rjmp nextIteration_updateButtonStates
+ 140:	11 c0       	rjmp	.+34     	; 0x164 <nextIteration_updateButtonStates>
+
+00000142 <increaseDebouncedCount>:
+                    increaseDebouncedCount:
+                        // if debouncedCounts[i] < HOLD_SAMPLE_LIMIT
+                        // Increase debouncedCounts[i] by 1
+                        inc r9
+ 142:	93 94       	inc	r9
+                        st Z, r9
+ 144:	90 82       	st	Z, r9
+                        // If debouncedCounts[i] == HOLD_SAMPLE_LIMIT
+                        cp r9, r18
+ 146:	92 16       	cp	r9, r18
+                        brlo nextIteration_updateButtonStates
+ 148:	68 f0       	brcs	.+26     	; 0x164 <nextIteration_updateButtonStates>
+                        // Set buttonHeld[i] to 1
+                        mov XH, r13
+ 14a:	bd 2d       	mov	r27, r13
+                        mov XL, r12
+ 14c:	ac 2d       	mov	r26, r12
+                        st X, r19
+ 14e:	3c 93       	st	X, r19
+                        rjmp nextIteration_updateButtonStates
+ 150:	09 c0       	rjmp	.+18     	; 0x164 <nextIteration_updateButtonStates>
+
+00000152 <ifNotDebounced>:
+                // Else if !buttonDebounced[i]
+                ifNotDebounced:
+                    // For a button to be marked as tapped, it should fulfill:
+                    // 1. debouncedCounts[i] >= 1
+                    // 2. debouncedCounts[i] < TAP_SAMPLE_LIMIT
+                    cp r9, r19
+ 152:	93 16       	cp	r9, r19
+                    brlo resetDebouncedCounts
+ 154:	30 f0       	brcs	.+12     	; 0x162 <resetDebouncedCounts>
+                    ldi r18, TAP_SAMPLE_LIMIT
+ 156:	20 e5       	ldi	r18, 0x50	; 80
+                    cp r9, r18
+ 158:	92 16       	cp	r9, r18
+                    brsh resetDebouncedCounts
+ 15a:	18 f4       	brcc	.+6      	; 0x162 <resetDebouncedCounts>
+                    // If we get here, (1) and (2) is true and we want to set
+                    // buttonTapped[i] = 1
+                    mov XH, r11
+ 15c:	bb 2d       	mov	r27, r11
+                    mov XL, r10
+ 15e:	aa 2d       	mov	r26, r10
+                    st X, r19
+ 160:	3c 93       	st	X, r19
+
+00000162 <resetDebouncedCounts>:
+                    resetDebouncedCounts:
+                        st Z, r1 // Set debouncedCounts[i] = 0
+ 162:	10 82       	st	Z, r1
+
+00000164 <nextIteration_updateButtonStates>:
+            // Update index counter and move on
+            nextIteration_updateButtonStates:
+                inc r17
+ 164:	13 95       	inc	r17
+                // Make buttonCounts[i] point to next item
+                add r24, r19
+ 166:	83 0f       	add	r24, r19
+                adc r25, r1
+ 168:	91 1d       	adc	r25, r1
+                // Do the same w/ debouncedCounts
+                add r22, r19
+ 16a:	63 0f       	add	r22, r19
+                adc r23, r1
+ 16c:	71 1d       	adc	r23, r1
+                // ...and w/ buttonDebounced
+                add r20, r19
+ 16e:	43 0f       	add	r20, r19
+                adc r21, r1
+ 170:	51 1d       	adc	r21, r1
+                // ...and w/ buttonTapped
+                add r10, r19
+ 172:	a3 0e       	add	r10, r19
+                adc r11, r1
+ 174:	b1 1c       	adc	r11, r1
+                // ...and w/ buttonHeld
+                add r12, r19
+ 176:	c3 0e       	add	r12, r19
+                adc r13, r1
+ 178:	d1 1c       	adc	r13, r1
+                cp r17, r16
+ 17a:	10 17       	cp	r17, r16
+                brne for_updateButtonStates
+ 17c:	19 f6       	brne	.-122    	; 0x104 <for_updateButtonStates>
+        POP r8
+ 17e:	8f 90       	pop	r8
+        POP r9
+ 180:	9f 90       	pop	r9
+        POP r10
+ 182:	af 90       	pop	r10
+        POP r11
+ 184:	bf 90       	pop	r11
+        POP r12
+ 186:	cf 90       	pop	r12
+        POP r13
+ 188:	df 90       	pop	r13
+        POP r14
+ 18a:	ef 90       	pop	r14
+        POP r16
+ 18c:	0f 91       	pop	r16
+        POP r17
+ 18e:	1f 91       	pop	r17
+        ret
+ 190:	08 95       	ret
+
+00000192 <get_current_adc_button>:
+    r25: Empty
+
+    r24: The corresponding button number that was detected.
+    */
+    get_current_adc_button:
+        ldi r23, 6 // Upper bound
+ 192:	76 e0       	ldi	r23, 0x06	; 6
+        ldi r22, 0 // Index counter
+ 194:	60 e0       	ldi	r22, 0x00	; 0
+        // Addresses of ADC_STATES
+        ldi ZH, hi8(ADC_STATES)
+ 196:	f0 e0       	ldi	r31, 0x00	; 0
+        ldi ZL, lo8(ADC_STATES)
+ 198:	ec ed       	ldi	r30, 0xDC	; 220
+
+0000019a <for_get_current_adc_button>:
+        // Iterate from i=0 through i=5
+        for_get_current_adc_button:
+            // Load the ADC_STATES[i] value
+            lpm r20, Z+
+ 19a:	45 91       	lpm	r20, Z+
+            // Check if <read ADC sample passed in r25-r24> >= ADC_STATES[i]
+            // If yes, return
+            cp r24, r20
+ 19c:	84 17       	cp	r24, r20
+            brsh return_get_current_adc_button
+ 19e:	18 f4       	brcc	.+6      	; 0x1a6 <return_get_current_adc_button>
+            inc r22
+ 1a0:	63 95       	inc	r22
+            cp r22, r23
+ 1a2:	67 17       	cp	r22, r23
+            brne for_get_current_adc_button
+ 1a4:	d1 f7       	brne	.-12     	; 0x19a <for_get_current_adc_button>
+
+000001a6 <return_get_current_adc_button>:
+        return_get_current_adc_button:
+            ldi r25, 0
+ 1a6:	90 e0       	ldi	r25, 0x00	; 0
+            mov r24, r22
+ 1a8:	86 2f       	mov	r24, r22
+            ret
+ 1aa:	08 95       	ret
+
+000001ac <CHARLIEPLEXING_PIN_STATES>:
+ 1ac:	10 01       	movw	r2, r0
+ 1ae:	20 02       	muls	r18, r16
+ 1b0:	30 03       	mulsu	r19, r16
+ 1b2:	21 12       	cpse	r2, r17
+ 1b4:	31 13       	cpse	r19, r17
+ 1b6:	32 23       	and	r19, r18
+ 1b8:	43 34       	cpi	r20, 0x43	; 67
+ 1ba:	42 24       	eor	r4, r2
+
+000001bc <loadPinMask>:
     r25: Unused.
     r24: The pin number of the Charliplexing pin. 0-4.
     Returned pin mask is stored in r25-r24. (MSb's in r25, LSb's in r24)
     */
     loadPinMask:
         cpi r24, 1
-  80:	81 30       	cpi	r24, 0x01	; 1
+ 1bc:	81 30       	cpi	r24, 0x01	; 1
         breq pin1
-  82:	49 f0       	breq	.+18     	; 0x96 <pin1>
+ 1be:	49 f0       	breq	.+18     	; 0x1d2 <pin1>
         cpi r24, 2
-  84:	82 30       	cpi	r24, 0x02	; 2
+ 1c0:	82 30       	cpi	r24, 0x02	; 2
         breq pin2
-  86:	51 f0       	breq	.+20     	; 0x9c <pin2>
+ 1c2:	51 f0       	breq	.+20     	; 0x1d8 <pin2>
         cpi r24, 3
-  88:	83 30       	cpi	r24, 0x03	; 3
+ 1c4:	83 30       	cpi	r24, 0x03	; 3
         breq pin3
-  8a:	59 f0       	breq	.+22     	; 0xa2 <pin3>
+ 1c6:	59 f0       	breq	.+22     	; 0x1de <pin3>
 		cpi r24, 4
-  8c:	84 30       	cpi	r24, 0x04	; 4
+ 1c8:	84 30       	cpi	r24, 0x04	; 4
         breq pin4
-  8e:	61 f0       	breq	.+24     	; 0xa8 <pin4>
+ 1ca:	61 f0       	breq	.+24     	; 0x1e4 <pin4>
 
-00000090 <pin0>:
+000001cc <pin0>:
         pin0:
             ldi r25, hi8(LED_CHARLIEPLEXING_PIN_1)
-  90:	90 e0       	ldi	r25, 0x00	; 0
+ 1cc:	90 e0       	ldi	r25, 0x00	; 0
             ldi r24, lo8(LED_CHARLIEPLEXING_PIN_1)
-  92:	81 e0       	ldi	r24, 0x01	; 1
+ 1ce:	81 e0       	ldi	r24, 0x01	; 1
             rjmp return
-  94:	0b c0       	rjmp	.+22     	; 0xac <return>
+ 1d0:	0b c0       	rjmp	.+22     	; 0x1e8 <return>
 
-00000096 <pin1>:
+000001d2 <pin1>:
         pin1:
             ldi r25, hi8(LED_CHARLIEPLEXING_PIN_2)
-  96:	90 e0       	ldi	r25, 0x00	; 0
+ 1d2:	90 e0       	ldi	r25, 0x00	; 0
             ldi r24, lo8(LED_CHARLIEPLEXING_PIN_2)
-  98:	82 e0       	ldi	r24, 0x02	; 2
+ 1d4:	82 e0       	ldi	r24, 0x02	; 2
             rjmp return
-  9a:	08 c0       	rjmp	.+16     	; 0xac <return>
+ 1d6:	08 c0       	rjmp	.+16     	; 0x1e8 <return>
 
-0000009c <pin2>:
+000001d8 <pin2>:
         pin2:
             ldi r25, hi8(LED_CHARLIEPLEXING_PIN_3)
-  9c:	90 e8       	ldi	r25, 0x80	; 128
+ 1d8:	90 e8       	ldi	r25, 0x80	; 128
             ldi r24, lo8(LED_CHARLIEPLEXING_PIN_3)
-  9e:	80 e0       	ldi	r24, 0x00	; 0
+ 1da:	80 e0       	ldi	r24, 0x00	; 0
             rjmp return
-  a0:	05 c0       	rjmp	.+10     	; 0xac <return>
+ 1dc:	05 c0       	rjmp	.+10     	; 0x1e8 <return>
 
-000000a2 <pin3>:
+000001de <pin3>:
         pin3:
             ldi r25, hi8(LED_CHARLIEPLEXING_PIN_4)
-  a2:	90 e4       	ldi	r25, 0x40	; 64
+ 1de:	90 e4       	ldi	r25, 0x40	; 64
             ldi r24, lo8(LED_CHARLIEPLEXING_PIN_4)
-  a4:	80 e0       	ldi	r24, 0x00	; 0
+ 1e0:	80 e0       	ldi	r24, 0x00	; 0
 			rjmp return
-  a6:	02 c0       	rjmp	.+4      	; 0xac <return>
+ 1e2:	02 c0       	rjmp	.+4      	; 0x1e8 <return>
 
-000000a8 <pin4>:
+000001e4 <pin4>:
 		pin4:
 			ldi r25, hi8(LED_CHARLIEPLEXING_PIN_5)
-  a8:	91 e0       	ldi	r25, 0x01	; 1
+ 1e4:	91 e0       	ldi	r25, 0x01	; 1
             ldi r24, lo8(LED_CHARLIEPLEXING_PIN_5)
-  aa:	80 e0       	ldi	r24, 0x00	; 0
+ 1e6:	80 e0       	ldi	r24, 0x00	; 0
 
-000000ac <return>:
+000001e8 <return>:
         return:
             ret
-  ac:	08 95       	ret
+ 1e8:	08 95       	ret
 
-000000ae <turn_off_all_charlieplexed_leds>:
+000001ea <turn_off_all_charlieplexed_leds>:
         // r25-r24: pin masks from LED_CHARLIEPLEXING_STATE_1, LED_CHARLIEPLEXING_STATE_2 etc.
         // r20: =0, which means set pins to outputs/inputs
         // r22: =0, signalling setting pins to inputs
         //
         // for each pin number
         ldi r24, 4
-  ae:	84 e0       	ldi	r24, 0x04	; 4
+ 1ea:	84 e0       	ldi	r24, 0x04	; 4
 
-000000b0 <for_resetAllCharlieplexingPins>:
+000001ec <for_resetAllCharlieplexingPins>:
         for_resetAllCharlieplexingPins:
             // Load different values (pin masks) into r24 and r25 depending on pin number
             PUSH r24 // push index counter to stack
-  b0:	8f 93       	push	r24
+ 1ec:	8f 93       	push	r24
             rcall loadPinMask // loadPinMask will fill out r24 and r25 with our wanted pin mask;
-  b2:	e6 df       	rcall	.-52     	; 0x80 <loadPinMask>
+ 1ee:	e6 df       	rcall	.-52     	; 0x1bc <loadPinMask>
 			// Save the pin mask on the stack
 			PUSH r24
-  b4:	8f 93       	push	r24
+ 1f0:	8f 93       	push	r24
 			PUSH r25
-  b6:	9f 93       	push	r25
+ 1f2:	9f 93       	push	r25
 			// see the "Our main strategy comment above"
             // Load constant values that are needed to call the function
             // See the comment above
             ldi r22, 0
-  b8:	60 e0       	ldi	r22, 0x00	; 0
+ 1f4:	60 e0       	ldi	r22, 0x00	; 0
             ldi r20, 0
-  ba:	40 e0       	ldi	r20, 0x00	; 0
+ 1f6:	40 e0       	ldi	r20, 0x00	; 0
             rcall set_pin_states
-  bc:	38 d0       	rcall	.+112    	; 0x12e <set_pin_states>
+ 1f8:	38 d0       	rcall	.+112    	; 0x26a <set_pin_states>
 			// After setting the pins to inputs, ensure that their output value is reset to output low
 			// This is to eliminate any flickering if the input pins are later turned to output pins
 			// according to the calling conventions of setPinStates: 
 			// r25-r24: pin masks from LED_CHARLIEPLEXING_STATE_1, LED_CHARLIEPLEXING_STATE_2 etc.
 			// (pushed to stack earlier)
 			POP r25
-  be:	9f 91       	pop	r25
+ 1fa:	9f 91       	pop	r25
 			POP r24
-  c0:	8f 91       	pop	r24
+ 1fc:	8f 91       	pop	r24
 			// r20: =1, which means set pins logic level
 			// r22: =0, signalling setting pins to logic level low
 			ldi r22, 0
-  c2:	60 e0       	ldi	r22, 0x00	; 0
+ 1fe:	60 e0       	ldi	r22, 0x00	; 0
             ldi r20, 1
-  c4:	41 e0       	ldi	r20, 0x01	; 1
+ 200:	41 e0       	ldi	r20, 0x01	; 1
 			rcall set_pin_states
-  c6:	33 d0       	rcall	.+102    	; 0x12e <set_pin_states>
+ 202:	33 d0       	rcall	.+102    	; 0x26a <set_pin_states>
             POP r24 // pop index counter from stack
-  c8:	8f 91       	pop	r24
+ 204:	8f 91       	pop	r24
             // until this loop has been run 4 times
             dec r24
-  ca:	8a 95       	dec	r24
+ 206:	8a 95       	dec	r24
             brge for_resetAllCharlieplexingPins
-  cc:	8c f7       	brge	.-30     	; 0xb0 <for_resetAllCharlieplexingPins>
+ 208:	8c f7       	brge	.-30     	; 0x1ec <for_resetAllCharlieplexingPins>
         ret
-  ce:	08 95       	ret
+ 20a:	08 95       	ret
 
-000000d0 <turn_on_charlieplexed_led>:
+0000020c <turn_on_charlieplexed_led>:
 	For example, to controll LED0, input 0 to the function. To control LED3, input
     3 (base 10). Lower 4 bits in r24, rest unused.
     */
     turn_on_charlieplexed_led:
         // Mask inputs
         andi r24, 0xf
-  d0:	8f 70       	andi	r24, 0x0F	; 15
+ 20c:	8f 70       	andi	r24, 0x0F	; 15
         // Calculate the address to load CHARLIEPLEXING_PIN_STATES, which is located in program memory,
         // from.
         // The byte offset to load from is the value of r25-r24 (the input args to our funtion). For instance, to load byte 0 in the sequence of
         // CHARLIEPLEXING_PIN_STATES, 0 is provided as input to the function.
         ldi ZL, lo8(CHARLIEPLEXING_PIN_STATES)
-  d2:	e0 e7       	ldi	r30, 0x70	; 112
+ 20e:	ec ea       	ldi	r30, 0xAC	; 172
         ldi ZH, hi8(CHARLIEPLEXING_PIN_STATES)
-  d4:	f0 e0       	ldi	r31, 0x00	; 0
+ 210:	f1 e0       	ldi	r31, 0x01	; 1
         add ZL, r24
-  d6:	e8 0f       	add	r30, r24
+ 212:	e8 0f       	add	r30, r24
         adc ZH, r1 // Add any carry from ZL + r24 into ZH
-  d8:	f1 1d       	adc	r31, r1
+ 214:	f1 1d       	adc	r31, r1
         lpm r23, Z // Load desired pin state into r23
-  da:	74 91       	lpm	r23, Z
+ 216:	74 91       	lpm	r23, Z
         // (1) set all pins to inputs
         PUSH r23
-  dc:	7f 93       	push	r23
+ 218:	7f 93       	push	r23
         rcall turn_off_all_charlieplexed_leds
-  de:	e7 df       	rcall	.-50     	; 0xae <turn_off_all_charlieplexed_leds>
+ 21a:	e7 df       	rcall	.-50     	; 0x1ea <turn_off_all_charlieplexed_leds>
         POP r23
-  e0:	7f 91       	pop	r23
+ 21c:	7f 91       	pop	r23
         // r19 = <pin number to set to output low>
         mov r19, r23
-  e2:	37 2f       	mov	r19, r23
+ 21e:	37 2f       	mov	r19, r23
         andi r19, 0xf0
-  e4:	30 7f       	andi	r19, 0xF0	; 240
+ 220:	30 7f       	andi	r19, 0xF0	; 240
         swap r19 // swaps the high and low nibble of r19,
-  e6:	32 95       	swap	r19
+ 222:	32 95       	swap	r19
         // so that r19 is 0x02 and not 0x20, as an example
         // r18 = <pin number to set to output high>
         mov r18, r23
-  e8:	27 2f       	mov	r18, r23
+ 224:	27 2f       	mov	r18, r23
         andi r18, 0x0f
-  ea:	2f 70       	andi	r18, 0x0F	; 15
+ 226:	2f 70       	andi	r18, 0x0F	; 15
         // Set the desired state for each of the 5 Charliplexing pins
         ldi r24, 4
-  ec:	84 e0       	ldi	r24, 0x04	; 4
+ 228:	84 e0       	ldi	r24, 0x04	; 4
 
-000000ee <for_setCharlieplexingState>:
+0000022a <for_setCharlieplexingState>:
         for_setCharlieplexingState: // For all pins 0 - 4
             cp r24, r19
-  ee:	83 17       	cp	r24, r19
+ 22a:	83 17       	cp	r24, r19
             breq pinIsOutputLow
-  f0:	29 f0       	breq	.+10     	; 0xfc <pinIsOutputLow>
+ 22c:	29 f0       	breq	.+10     	; 0x238 <pinIsOutputLow>
             cp r24, r18
-  f2:	82 17       	cp	r24, r18
+ 22e:	82 17       	cp	r24, r18
             breq pinIsOutputHigh
-  f4:	09 f0       	breq	.+2      	; 0xf8 <pinIsOutputHigh>
+ 230:	09 f0       	breq	.+2      	; 0x234 <pinIsOutputHigh>
             rjmp next // If pin is not an output pin
-  f6:	18 c0       	rjmp	.+48     	; 0x128 <next>
+ 232:	18 c0       	rjmp	.+48     	; 0x264 <next>
 
-000000f8 <pinIsOutputHigh>:
+00000234 <pinIsOutputHigh>:
             // according to the calling conventions of setPinStates: 
             // r25-r24: pin masks from LED_CHARLIEPLEXING_STATE_1, LED_CHARLIEPLEXING_STATE_2 etc.
             // r20: =1, which means set pin state
             // r22: =1/0, the value to set the pin to
             pinIsOutputHigh:
                 ldi r22, 1 // See comment above, setPinStates with r22 = 1 sets pin to output high
-  f8:	61 e0       	ldi	r22, 0x01	; 1
+ 234:	61 e0       	ldi	r22, 0x01	; 1
                 rjmp callFunctionsToSetPins
-  fa:	01 c0       	rjmp	.+2      	; 0xfe <callFunctionsToSetPins>
+ 236:	01 c0       	rjmp	.+2      	; 0x23a <callFunctionsToSetPins>
 
-000000fc <pinIsOutputLow>:
+00000238 <pinIsOutputLow>:
             pinIsOutputLow:
                 ldi r22, 0 // See comment above, setPinStates with r22 = 0 sets pin to output low
-  fc:	60 e0       	ldi	r22, 0x00	; 0
+ 238:	60 e0       	ldi	r22, 0x00	; 0
 
-000000fe <callFunctionsToSetPins>:
+0000023a <callFunctionsToSetPins>:
             callFunctionsToSetPins:
                 // Save states of: pin number to set to low, pin number to set to high, index counter.
                 PUSH r19
-  fe:	3f 93       	push	r19
+ 23a:	3f 93       	push	r19
                 PUSH r18
- 100:	2f 93       	push	r18
+ 23c:	2f 93       	push	r18
                 PUSH r24
- 102:	8f 93       	push	r24
+ 23e:	8f 93       	push	r24
                 PUSH r22 // r22 needs to be temporarily overriden since we are calling setPinStates to get the pin mode first
- 104:	6f 93       	push	r22
+ 240:	6f 93       	push	r22
                 // Call functions needed to alter pin state
                 // First change the pin mode (set pin to output).
                 // This is done by calling set_pin_states(r25-24=pin mask, r20=0 (set pin mode), r22=1 (set pins to output))
                 ldi r20, 0
- 106:	40 e0       	ldi	r20, 0x00	; 0
+ 242:	40 e0       	ldi	r20, 0x00	; 0
                 ldi r22, 1
- 108:	61 e0       	ldi	r22, 0x01	; 1
+ 244:	61 e0       	ldi	r22, 0x01	; 1
                 rcall loadPinMask // Loads the pin mask of the Charlieplexing pin into r25-24
- 10a:	ba df       	rcall	.-140    	; 0x80 <loadPinMask>
+ 246:	ba df       	rcall	.-140    	; 0x1bc <loadPinMask>
                 rcall set_pin_states // Sets pin to have the pin mode output
- 10c:	10 d0       	rcall	.+32     	; 0x12e <set_pin_states>
+ 248:	10 d0       	rcall	.+32     	; 0x26a <set_pin_states>
                 // Recover registers previsiouly pushed
 				POP r22
- 10e:	6f 91       	pop	r22
+ 24a:	6f 91       	pop	r22
                 POP r24
- 110:	8f 91       	pop	r24
+ 24c:	8f 91       	pop	r24
                 POP r18
- 112:	2f 91       	pop	r18
+ 24e:	2f 91       	pop	r18
                 POP r19
- 114:	3f 91       	pop	r19
+ 250:	3f 91       	pop	r19
                 // loadPinMask uses r24 between 0-3 to load the appropriate pin mask to use for the
                 // Charlieplexing pins. Thankfully r24 is our index counter
                 // Call set_pin_states again (it was already called above) with the exact same arguments as before, just a difference in r20.
 				// This time, we want to set the actual pin values, as the pin mode was changed to output above.
                 // All other arguments when you're changing the pin mode vs. the pin value are the same.
                 ldi r20, 1 // See comment above, set_pin_states with r20 = 1 says that we should change pin state
- 116:	41 e0       	ldi	r20, 0x01	; 1
+ 252:	41 e0       	ldi	r20, 0x01	; 1
 				// Save registers before calling function
 				PUSH r19
- 118:	3f 93       	push	r19
+ 254:	3f 93       	push	r19
                 PUSH r18
- 11a:	2f 93       	push	r18
+ 256:	2f 93       	push	r18
                 PUSH r24
- 11c:	8f 93       	push	r24
+ 258:	8f 93       	push	r24
                 rcall loadPinMask // Loads the pin mask of the Charlieplexing pin into r25-24
- 11e:	b0 df       	rcall	.-160    	; 0x80 <loadPinMask>
+ 25a:	b0 df       	rcall	.-160    	; 0x1bc <loadPinMask>
                 rcall set_pin_states  // Sets pin to have the correct output value
- 120:	06 d0       	rcall	.+12     	; 0x12e <set_pin_states>
+ 25c:	06 d0       	rcall	.+12     	; 0x26a <set_pin_states>
 				// Recover previopus pushed registers
 				POP r24
- 122:	8f 91       	pop	r24
+ 25e:	8f 91       	pop	r24
                 POP r18
- 124:	2f 91       	pop	r18
+ 260:	2f 91       	pop	r18
                 POP r19    
- 126:	3f 91       	pop	r19
+ 262:	3f 91       	pop	r19
 
-00000128 <next>:
+00000264 <next>:
 
                 
             next: // Proceed to next iteration
                 dec r24
- 128:	8a 95       	dec	r24
+ 264:	8a 95       	dec	r24
                 brge for_setCharlieplexingState
- 12a:	0c f7       	brge	.-62     	; 0xee <for_setCharlieplexingState>
+ 266:	0c f7       	brge	.-62     	; 0x22a <for_setCharlieplexingState>
         ret
- 12c:	08 95       	ret
+ 268:	08 95       	ret
 
-0000012e <set_pin_states>:
+0000026a <set_pin_states>:
 	r22: If r20=0: 1 if setting to outputs, 0 if setting to inputs. If r20=1: The pin value to set the pins to. Either 1 for pin on or 0 for pin off.
 	r20: 1 if you are changing the pin value (the PORTA/B register), 0 if you are changing the pin type (the DDRA/B register)
 	*/
 	set_pin_states:
 		// Ensure masking of input arguments
 		andi r24, PB_PIN_MASK
- 12e:	8f 70       	andi	r24, 0x0F	; 15
+ 26a:	8f 70       	andi	r24, 0x0F	; 15
 		andi r25, PA_PIN_MASK
- 130:	9f 7f       	andi	r25, 0xFF	; 255
+ 26c:	9f 7f       	andi	r25, 0xFF	; 255
 		andi r22, 1
- 132:	61 70       	andi	r22, 0x01	; 1
+ 26e:	61 70       	andi	r22, 0x01	; 1
 		andi r20, 1
- 134:	41 70       	andi	r20, 0x01	; 1
+ 270:	41 70       	andi	r20, 0x01	; 1
 		// Depending on the selection of the r20 value we operate on different registers. Please see above for details.
 		cpi r20, 1
- 136:	41 30       	cpi	r20, 0x01	; 1
+ 272:	41 30       	cpi	r20, 0x01	; 1
 		breq pinregisters_load
- 138:	19 f0       	breq	.+6      	; 0x140 <pinregisters_load>
+ 274:	19 f0       	breq	.+6      	; 0x27c <pinregisters_load>
 
-0000013a <ddrregisters_load>:
+00000276 <ddrregisters_load>:
 		ddrregisters_load:
 			// Load current DDR values
 			in r19, DDRA
- 13a:	3a b3       	in	r19, 0x1a	; 26
+ 276:	3a b3       	in	r19, 0x1a	; 26
 			in r18, DDRB
- 13c:	27 b3       	in	r18, 0x17	; 23
+ 278:	27 b3       	in	r18, 0x17	; 23
 			rjmp update_registers
- 13e:	02 c0       	rjmp	.+4      	; 0x144 <update_registers>
+ 27a:	02 c0       	rjmp	.+4      	; 0x280 <update_registers>
 
-00000140 <pinregisters_load>:
+0000027c <pinregisters_load>:
 		pinregisters_load:
 			// Load current PIN values
 			in r19, PORTA
- 140:	3b b3       	in	r19, 0x1b	; 27
+ 27c:	3b b3       	in	r19, 0x1b	; 27
 			in r18, PORTB
- 142:	28 b3       	in	r18, 0x18	; 24
+ 27e:	28 b3       	in	r18, 0x18	; 24
 
-00000144 <update_registers>:
+00000280 <update_registers>:
 		// If we are setting the pins to inputs or setting output values to 0, we want to clear the bits that
 		// the mask specifies. Example: For instance, to set PB0 to input, the function
 		// will be called with r24=0b0...1, r22=0, r20=0.
 		// Following the mentioned example: At this point of the function we will have r24 = 1 and r22=0.
 		// But what we want is that we want to do DDRB & 0. So we invert r24 if needed
 		cpi r22, 1
- 144:	61 30       	cpi	r22, 0x01	; 1
+ 280:	61 30       	cpi	r22, 0x01	; 1
 		breq or_with_register
- 146:	29 f0       	breq	.+10     	; 0x152 <or_with_register>
+ 282:	29 f0       	breq	.+10     	; 0x28e <or_with_register>
 		// Invert the bits if we get here. Why is decribed above.
 		com r25
- 148:	90 95       	com	r25
+ 284:	90 95       	com	r25
 		com r24
- 14a:	80 95       	com	r24
+ 286:	80 95       	com	r24
 
-0000014c <and_with_register>:
+00000288 <and_with_register>:
 		and_with_register: // and needs to be done to set pins to inputs. Described why above
 			and r18, r24 // "B" register && !B Pin mask 
- 14c:	28 23       	and	r18, r24
+ 288:	28 23       	and	r18, r24
 			and r19, r25 // "A" register && !A Pin mask 
- 14e:	39 23       	and	r19, r25
+ 28a:	39 23       	and	r19, r25
 			rjmp write
- 150:	02 c0       	rjmp	.+4      	; 0x156 <write>
+ 28c:	02 c0       	rjmp	.+4      	; 0x292 <write>
 
-00000152 <or_with_register>:
+0000028e <or_with_register>:
 		or_with_register: // or needs to be done to set pins to inputs. Described why above
 			or r18, r24 // "B" register | B Pin mask 
- 152:	28 2b       	or	r18, r24
+ 28e:	28 2b       	or	r18, r24
 			or r19, r25 // "A" register | A Pin mask 
- 154:	39 2b       	or	r19, r25
+ 290:	39 2b       	or	r19, r25
 
-00000156 <write>:
+00000292 <write>:
 		write:
 			// Depending on the selection of the r20 value we operate on different registers. Please see above for details.
 			cpi r20, 1
- 156:	41 30       	cpi	r20, 0x01	; 1
+ 292:	41 30       	cpi	r20, 0x01	; 1
 			breq pinregisters_write
- 158:	19 f0       	breq	.+6      	; 0x160 <pinregisters_write>
+ 294:	19 f0       	breq	.+6      	; 0x29c <pinregisters_write>
 
-0000015a <ddrregisters_write>:
+00000296 <ddrregisters_write>:
 			ddrregisters_write:
 				// First, handle PA pins.
 				out DDRA, r19
- 15a:	3a bb       	out	0x1a, r19	; 26
+ 296:	3a bb       	out	0x1a, r19	; 26
 				// Then, handle PB pins.
 				out DDRB, r18
- 15c:	27 bb       	out	0x17, r18	; 23
+ 298:	27 bb       	out	0x17, r18	; 23
 				rjmp return
- 15e:	02 c0       	rjmp	.+4      	; 0x164 <return>
+ 29a:	02 c0       	rjmp	.+4      	; 0x2a0 <return>
 
-00000160 <pinregisters_write>:
+0000029c <pinregisters_write>:
 			pinregisters_write:
 				// First, handle PA pins.
 				out PORTA, r19
- 160:	3b bb       	out	0x1b, r19	; 27
+ 29c:	3b bb       	out	0x1b, r19	; 27
 				// Then, handle PB pins.
 				out PORTB, r18
- 162:	28 bb       	out	0x18, r18	; 24
+ 29e:	28 bb       	out	0x18, r18	; 24
 
-00000164 <return>:
+000002a0 <return>:
 		return:
 			ret
- 164:	08 95       	ret
+ 2a0:	08 95       	ret
 
-00000166 <set_up_timer_in_ctc_mode>:
+000002a2 <set_up_timer_in_ctc_mode>:
  r19: Unused.
  r18: Whether to enable interrupts from the timer or not. More specifically, output compare match A interrupts.
  */
  set_up_timer_in_ctc_mode:
 	// Mask inputs
 	andi r20, 0x07
- 166:	47 70       	andi	r20, 0x07	; 7
+ 2a2:	47 70       	andi	r20, 0x07	; 7
 	andi r18, 0x01
- 168:	21 70       	andi	r18, 0x01	; 1
+ 2a4:	21 70       	andi	r18, 0x01	; 1
 	// Define value to count to in OCR0A.
 	out OCR0A, r22
- 16a:	66 bf       	out	0x36, r22	; 54
+ 2a6:	66 bf       	out	0x36, r22	; 54
 	PUSH r20
- 16c:	4f 93       	push	r20
+ 2a8:	4f 93       	push	r20
 	PUSH r18
- 16e:	2f 93       	push	r18
+ 2aa:	2f 93       	push	r18
 	rcall set_output_compare_pin_a
- 170:	0e d0       	rcall	.+28     	; 0x18e <set_output_compare_pin_a>
+ 2ac:	0e d0       	rcall	.+28     	; 0x2ca <set_output_compare_pin_a>
 	POP r18
- 172:	2f 91       	pop	r18
+ 2ae:	2f 91       	pop	r18
 	POP r20
- 174:	4f 91       	pop	r20
+ 2b0:	4f 91       	pop	r20
 	// Set the clock source and prescaler 
 	// by writing what the user chose to configurate
 	// to TCCR0B bits 2:0.
 	// Also, clear bit 3 while we're at it - Bit 3 is WGM02 which should be set to 0
 	// when we are using the CTC mode
 	in r24, TCCR0B
- 176:	83 b7       	in	r24, 0x33	; 51
+ 2b2:	83 b7       	in	r24, 0x33	; 51
 	andi r24, 0xF0
- 178:	80 7f       	andi	r24, 0xF0	; 240
+ 2b4:	80 7f       	andi	r24, 0xF0	; 240
 	// Do an or operation to get the user's defined clock selection arguments
 	// in there
 	or r24, r20
- 17a:	84 2b       	or	r24, r20
+ 2b6:	84 2b       	or	r24, r20
 	out TCCR0B, r24
- 17c:	83 bf       	out	0x33, r24	; 51
+ 2b8:	83 bf       	out	0x33, r24	; 51
 	// Set OCIE0A (bit 1 in the TIMSK0 register) to enable timer output compare match interrupts.
 	// If the user has selected that they want to do so
 	in r24, TIMSK0
- 17e:	89 b7       	in	r24, 0x39	; 57
+ 2ba:	89 b7       	in	r24, 0x39	; 57
 	cpi r18, 1
- 180:	21 30       	cpi	r18, 0x01	; 1
+ 2bc:	21 30       	cpi	r18, 0x01	; 1
 	brne noInterrupts
- 182:	11 f4       	brne	.+4      	; 0x188 <noInterrupts>
+ 2be:	11 f4       	brne	.+4      	; 0x2c4 <noInterrupts>
 	ori r24, 0x02
- 184:	82 60       	ori	r24, 0x02	; 2
+ 2c0:	82 60       	ori	r24, 0x02	; 2
 	rjmp writeNewTIMSKValue
- 186:	01 c0       	rjmp	.+2      	; 0x18a <writeNewTIMSKValue>
+ 2c2:	01 c0       	rjmp	.+2      	; 0x2c6 <writeNewTIMSKValue>
 
-00000188 <noInterrupts>:
+000002c4 <noInterrupts>:
 	noInterrupts:
 	andi r24, 0xFD
- 188:	8d 7f       	andi	r24, 0xFD	; 253
+ 2c4:	8d 7f       	andi	r24, 0xFD	; 253
 
-0000018a <writeNewTIMSKValue>:
+000002c6 <writeNewTIMSKValue>:
 	writeNewTIMSKValue:
 	out TIMSK0, r24
- 18a:	89 bf       	out	0x39, r24	; 57
+ 2c6:	89 bf       	out	0x39, r24	; 57
 	ret
- 18c:	08 95       	ret
+ 2c8:	08 95       	ret
 
-0000018e <set_output_compare_pin_a>:
+000002ca <set_output_compare_pin_a>:
 r24: 1,2 or 3 to enable the output compare pins (see datasheet). 0 to disable them.
 r23: Unused
 */
 set_output_compare_pin_a:
 	// Mask inputs
 	andi r24, 0x3
- 18e:	83 70       	andi	r24, 0x03	; 3
+ 2ca:	83 70       	andi	r24, 0x03	; 3
 	in r22, TCCR0A
- 190:	60 b7       	in	r22, 0x30	; 48
+ 2cc:	60 b7       	in	r22, 0x30	; 48
 	// Set WGM0[1:0] (bit 1:0 in TCCR0A) to 0b10 to enable CTC mode
 	andi r22, 0x3C // Clear WGM0[1:0] and the output compare pin A bits (COM0A[1:0], bit 7-6 in TCCR0A)
- 192:	6c 73       	andi	r22, 0x3C	; 60
+ 2ce:	6c 73       	andi	r22, 0x3C	; 60
 	ori r22, 0x02 // Set WGM[1:0]
- 194:	62 60       	ori	r22, 0x02	; 2
+ 2d0:	62 60       	ori	r22, 0x02	; 2
 	cpi r24, 0
- 196:	80 30       	cpi	r24, 0x00	; 0
+ 2d2:	80 30       	cpi	r24, 0x00	; 0
 	breq writeNewTCCR0AValues // If we get here, the user wants COM0A[1:0] to be cleared, but that would have already happened above
- 198:	21 f0       	breq	.+8      	; 0x1a2 <writeNewTCCR0AValues>
+ 2d4:	21 f0       	breq	.+8      	; 0x2de <writeNewTCCR0AValues>
 	// COM0A[1:0] is bit 7-6 in TCCR0A, so prepare the value we will be OR:ing with.
 	swap r24
- 19a:	82 95       	swap	r24
+ 2d6:	82 95       	swap	r24
 	lsl r24
- 19c:	88 0f       	add	r24, r24
+ 2d8:	88 0f       	add	r24, r24
 	lsl r24
- 19e:	88 0f       	add	r24, r24
+ 2da:	88 0f       	add	r24, r24
 	or r22, r24
- 1a0:	68 2b       	or	r22, r24
+ 2dc:	68 2b       	or	r22, r24
 
-000001a2 <writeNewTCCR0AValues>:
+000002de <writeNewTCCR0AValues>:
 	writeNewTCCR0AValues:
 		out TCCR0A, r22
- 1a2:	60 bf       	out	0x30, r22	; 48
- 1a4:	08 95       	ret
+ 2de:	60 bf       	out	0x30, r22	; 48
+ 2e0:	08 95       	ret
 
-000001a6 <_Z41__static_initialization_and_destruction_0ii>:
-	timer.initialize_hardware();
+000002e2 <_Z41__static_initialization_and_destruction_0ii>:
+	
 	screen_switcher.switch_screen(screens.startup_screen);
 	while (true){
 		timer.handle_new_events();
 	}
 }
- 1a6:	01 97       	sbiw	r24, 0x01	; 1
- 1a8:	31 f4       	brne	.+12     	; 0x1b6 <_Z41__static_initialization_and_destruction_0ii+0x10>
- 1aa:	6f 3f       	cpi	r22, 0xFF	; 255
- 1ac:	7f 4f       	sbci	r23, 0xFF	; 255
- 1ae:	19 f4       	brne	.+6      	; 0x1b6 <_Z41__static_initialization_and_destruction_0ii+0x10>
-#include "../../include/application_related/Screens.hpp"
+ 2e2:	01 97       	sbiw	r24, 0x01	; 1
+ 2e4:	31 f4       	brne	.+12     	; 0x2f2 <_Z41__static_initialization_and_destruction_0ii+0x10>
+ 2e6:	6f 3f       	cpi	r22, 0xFF	; 255
+ 2e8:	7f 4f       	sbci	r23, 0xFF	; 255
+ 2ea:	19 f4       	brne	.+6      	; 0x2f2 <_Z41__static_initialization_and_destruction_0ii+0x10>
 #include "../../include/application_related/ScreenSwitcher.hpp"
 #include "../../include/hardware_related/leds/LEDController.hpp"
+#include "../../include/hardware_related/buttons/ButtonReader.hpp"
 
 
 Timer timer;
- 1b0:	80 e7       	ldi	r24, 0x70	; 112
- 1b2:	90 e0       	ldi	r25, 0x00	; 0
- 1b4:	ea d0       	rcall	.+468    	; 0x38a <_ZN5TimerC1Ev>
- 1b6:	08 95       	ret
+ 2ec:	84 e8       	ldi	r24, 0x84	; 132
+ 2ee:	90 e0       	ldi	r25, 0x00	; 0
+ 2f0:	ff d2       	rcall	.+1534   	; 0x8f0 <_ZN5TimerC1Ev>
+ 2f2:	08 95       	ret
 
-000001b8 <__vector_9>:
+000002f4 <__vector_9>:
 	
 ISR(TIM0_COMPA_vect) {
- 1b8:	1f 92       	push	r1
- 1ba:	0f 92       	push	r0
- 1bc:	0f b6       	in	r0, 0x3f	; 63
- 1be:	0f 92       	push	r0
- 1c0:	11 24       	eor	r1, r1
- 1c2:	2f 93       	push	r18
- 1c4:	3f 93       	push	r19
- 1c6:	4f 93       	push	r20
- 1c8:	5f 93       	push	r21
- 1ca:	6f 93       	push	r22
- 1cc:	7f 93       	push	r23
- 1ce:	8f 93       	push	r24
- 1d0:	9f 93       	push	r25
- 1d2:	af 93       	push	r26
- 1d4:	bf 93       	push	r27
- 1d6:	ef 93       	push	r30
- 1d8:	ff 93       	push	r31
+ 2f4:	1f 92       	push	r1
+ 2f6:	0f 92       	push	r0
+ 2f8:	0f b6       	in	r0, 0x3f	; 63
+ 2fa:	0f 92       	push	r0
+ 2fc:	11 24       	eor	r1, r1
+ 2fe:	2f 93       	push	r18
+ 300:	3f 93       	push	r19
+ 302:	4f 93       	push	r20
+ 304:	5f 93       	push	r21
+ 306:	6f 93       	push	r22
+ 308:	7f 93       	push	r23
+ 30a:	8f 93       	push	r24
+ 30c:	9f 93       	push	r25
+ 30e:	af 93       	push	r26
+ 310:	bf 93       	push	r27
+ 312:	ef 93       	push	r30
+ 314:	ff 93       	push	r31
 	timer.tick();
- 1da:	80 e7       	ldi	r24, 0x70	; 112
- 1dc:	90 e0       	ldi	r25, 0x00	; 0
- 1de:	ea d0       	rcall	.+468    	; 0x3b4 <_ZN5Timer4tickEv>
+ 316:	84 e8       	ldi	r24, 0x84	; 132
+ 318:	90 e0       	ldi	r25, 0x00	; 0
+ 31a:	ff d2       	rcall	.+1534   	; 0x91a <_ZN5Timer4tickEv>
 }
- 1e0:	ff 91       	pop	r31
- 1e2:	ef 91       	pop	r30
- 1e4:	bf 91       	pop	r27
- 1e6:	af 91       	pop	r26
- 1e8:	9f 91       	pop	r25
- 1ea:	8f 91       	pop	r24
- 1ec:	7f 91       	pop	r23
- 1ee:	6f 91       	pop	r22
- 1f0:	5f 91       	pop	r21
- 1f2:	4f 91       	pop	r20
- 1f4:	3f 91       	pop	r19
- 1f6:	2f 91       	pop	r18
- 1f8:	0f 90       	pop	r0
- 1fa:	0f be       	out	0x3f, r0	; 63
- 1fc:	0f 90       	pop	r0
- 1fe:	1f 90       	pop	r1
- 200:	18 95       	reti
+ 31c:	ff 91       	pop	r31
+ 31e:	ef 91       	pop	r30
+ 320:	bf 91       	pop	r27
+ 322:	af 91       	pop	r26
+ 324:	9f 91       	pop	r25
+ 326:	8f 91       	pop	r24
+ 328:	7f 91       	pop	r23
+ 32a:	6f 91       	pop	r22
+ 32c:	5f 91       	pop	r21
+ 32e:	4f 91       	pop	r20
+ 330:	3f 91       	pop	r19
+ 332:	2f 91       	pop	r18
+ 334:	0f 90       	pop	r0
+ 336:	0f be       	out	0x3f, r0	; 63
+ 338:	0f 90       	pop	r0
+ 33a:	1f 90       	pop	r1
+ 33c:	18 95       	reti
 
-00000202 <main>:
+0000033e <main>:
 
 int main(){
- 202:	cf 93       	push	r28
- 204:	df 93       	push	r29
- 206:	cd b7       	in	r28, 0x3d	; 61
- 208:	de b7       	in	r29, 0x3e	; 62
- 20a:	6f 97       	sbiw	r28, 0x1f	; 31
- 20c:	0f b6       	in	r0, 0x3f	; 63
- 20e:	f8 94       	cli
- 210:	de bf       	out	0x3e, r29	; 62
- 212:	0f be       	out	0x3f, r0	; 63
- 214:	cd bf       	out	0x3d, r28	; 61
+ 33e:	cf 93       	push	r28
+ 340:	df 93       	push	r29
+ 342:	cd b7       	in	r28, 0x3d	; 61
+ 344:	de b7       	in	r29, 0x3e	; 62
+ 346:	c4 55       	subi	r28, 0x54	; 84
+ 348:	d1 09       	sbc	r29, r1
+ 34a:	0f b6       	in	r0, 0x3f	; 63
+ 34c:	f8 94       	cli
+ 34e:	de bf       	out	0x3e, r29	; 62
+ 350:	0f be       	out	0x3f, r0	; 63
+ 352:	cd bf       	out	0x3d, r28	; 61
 	LEDController led_controller;
- 216:	ce 01       	movw	r24, r28
- 218:	01 96       	adiw	r24, 0x01	; 1
- 21a:	7b d0       	rcall	.+246    	; 0x312 <_ZN13LEDControllerC1Ev>
+ 354:	ce 01       	movw	r24, r28
+ 356:	01 96       	adiw	r24, 0x01	; 1
+ 358:	8c d2       	rcall	.+1304   	; 0x872 <_ZN13LEDControllerC1Ev>
 	ScreenSwitcher screen_switcher;
- 21c:	ce 01       	movw	r24, r28
- 21e:	42 96       	adiw	r24, 0x12	; 18
- 220:	53 d0       	rcall	.+166    	; 0x2c8 <_ZN14ScreenSwitcherC1Ev>
-	Screens screens {led_controller, screen_switcher, timer};
- 222:	20 e7       	ldi	r18, 0x70	; 112
- 224:	30 e0       	ldi	r19, 0x00	; 0
- 226:	ae 01       	movw	r20, r28
- 228:	4e 5e       	subi	r20, 0xEE	; 238
- 22a:	5f 4f       	sbci	r21, 0xFF	; 255
- 22c:	be 01       	movw	r22, r28
- 22e:	6f 5f       	subi	r22, 0xFF	; 255
- 230:	7f 4f       	sbci	r23, 0xFF	; 255
- 232:	ce 01       	movw	r24, r28
- 234:	44 96       	adiw	r24, 0x14	; 20
- 236:	41 d0       	rcall	.+130    	; 0x2ba <_ZN7ScreensC1ER13LEDControllerR14ScreenSwitcherR5Timer>
+ 35a:	ce 01       	movw	r24, r28
+ 35c:	44 96       	adiw	r24, 0x14	; 20
+ 35e:	40 d1       	rcall	.+640    	; 0x5e0 <_ZN14ScreenSwitcherC1Ev>
+	ButtonReader button_reader;
+ 360:	ce 01       	movw	r24, r28
+ 362:	46 96       	adiw	r24, 0x16	; 22
+ 364:	a5 d1       	rcall	.+842    	; 0x6b0 <_ZN12ButtonReaderC1Ev>
+	button_reader.initialize_hardware();
+ 366:	ce 01       	movw	r24, r28
+ 368:	46 96       	adiw	r24, 0x16	; 22
+ 36a:	f5 d1       	rcall	.+1002   	; 0x756 <_ZN12ButtonReader19initialize_hardwareEv>
+	button_reader.start_continously_reading_buttons(timer);
+ 36c:	64 e8       	ldi	r22, 0x84	; 132
+ 36e:	70 e0       	ldi	r23, 0x00	; 0
+ 370:	ce 01       	movw	r24, r28
+ 372:	46 96       	adiw	r24, 0x16	; 22
+ 374:	f9 d1       	rcall	.+1010   	; 0x768 <_ZN12ButtonReader33start_continously_reading_buttonsER5Timer>
+	
+	Screens screens {led_controller, screen_switcher, timer, button_reader};
+ 376:	8e 01       	movw	r16, r28
+ 378:	0a 5e       	subi	r16, 0xEA	; 234
+ 37a:	1f 4f       	sbci	r17, 0xFF	; 255
+ 37c:	24 e8       	ldi	r18, 0x84	; 132
+ 37e:	30 e0       	ldi	r19, 0x00	; 0
+ 380:	ae 01       	movw	r20, r28
+ 382:	4c 5e       	subi	r20, 0xEC	; 236
+ 384:	5f 4f       	sbci	r21, 0xFF	; 255
+ 386:	be 01       	movw	r22, r28
+ 388:	6f 5f       	subi	r22, 0xFF	; 255
+ 38a:	7f 4f       	sbci	r23, 0xFF	; 255
+ 38c:	ce 01       	movw	r24, r28
+ 38e:	8b 5b       	subi	r24, 0xBB	; 187
+ 390:	9f 4f       	sbci	r25, 0xFF	; 255
+ 392:	1b d1       	rcall	.+566    	; 0x5ca <_ZN7ScreensC1ER13LEDControllerR14ScreenSwitcherR5TimerR12ButtonReader>
 	timer.initialize_hardware();
- 238:	80 e7       	ldi	r24, 0x70	; 112
- 23a:	90 e0       	ldi	r25, 0x00	; 0
- 23c:	80 d1       	rcall	.+768    	; 0x53e <_ZN5Timer19initialize_hardwareEv>
+ 394:	84 e8       	ldi	r24, 0x84	; 132
+ 396:	90 e0       	ldi	r25, 0x00	; 0
+ 398:	85 d3       	rcall	.+1802   	; 0xaa4 <_ZN5Timer19initialize_hardwareEv>
+	
+	for (int i = 0; i < 15; i++){
+ 39a:	00 e0       	ldi	r16, 0x00	; 0
+ 39c:	10 e0       	ldi	r17, 0x00	; 0
+ 39e:	0f 30       	cpi	r16, 0x0F	; 15
+ 3a0:	11 05       	cpc	r17, r1
+ 3a2:	3c f4       	brge	.+14     	; 0x3b2 <main+0x74>
+		led_controller.turn_on_led(i);
+ 3a4:	60 2f       	mov	r22, r16
+ 3a6:	ce 01       	movw	r24, r28
+ 3a8:	01 96       	adiw	r24, 0x01	; 1
+ 3aa:	7c d2       	rcall	.+1272   	; 0x8a4 <_ZN13LEDController11turn_on_ledEh>
+	button_reader.start_continously_reading_buttons(timer);
+	
+	Screens screens {led_controller, screen_switcher, timer, button_reader};
+	timer.initialize_hardware();
+	
+	for (int i = 0; i < 15; i++){
+ 3ac:	0f 5f       	subi	r16, 0xFF	; 255
+ 3ae:	1f 4f       	sbci	r17, 0xFF	; 255
+ 3b0:	f6 cf       	rjmp	.-20     	; 0x39e <main+0x60>
+		led_controller.turn_on_led(i);
+	}
+	led_controller.start_continously_refreshing_display(timer);
+ 3b2:	64 e8       	ldi	r22, 0x84	; 132
+ 3b4:	70 e0       	ldi	r23, 0x00	; 0
+ 3b6:	ce 01       	movw	r24, r28
+ 3b8:	01 96       	adiw	r24, 0x01	; 1
+ 3ba:	93 d2       	rcall	.+1318   	; 0x8e2 <_ZN13LEDController36start_continously_refreshing_displayER5Timer>
+	
 	screen_switcher.switch_screen(screens.startup_screen);
- 23e:	be 01       	movw	r22, r28
- 240:	6c 5e       	subi	r22, 0xEC	; 236
- 242:	7f 4f       	sbci	r23, 0xFF	; 255
- 244:	ce 01       	movw	r24, r28
- 246:	42 96       	adiw	r24, 0x12	; 18
- 248:	43 d0       	rcall	.+134    	; 0x2d0 <_ZN14ScreenSwitcher13switch_screenER6Screen>
+ 3bc:	be 01       	movw	r22, r28
+ 3be:	6b 5b       	subi	r22, 0xBB	; 187
+ 3c0:	7f 4f       	sbci	r23, 0xFF	; 255
+ 3c2:	ce 01       	movw	r24, r28
+ 3c4:	44 96       	adiw	r24, 0x14	; 20
+ 3c6:	10 d1       	rcall	.+544    	; 0x5e8 <_ZN14ScreenSwitcher13switch_screenER6Screen>
 	while (true){
 		timer.handle_new_events();
- 24a:	80 e7       	ldi	r24, 0x70	; 112
- 24c:	90 e0       	ldi	r25, 0x00	; 0
- 24e:	b6 d0       	rcall	.+364    	; 0x3bc <_ZN5Timer17handle_new_eventsEv>
- 250:	fc cf       	rjmp	.-8      	; 0x24a <main+0x48>
+ 3c8:	84 e8       	ldi	r24, 0x84	; 132
+ 3ca:	90 e0       	ldi	r25, 0x00	; 0
+ 3cc:	aa d2       	rcall	.+1364   	; 0x922 <_ZN5Timer17handle_new_eventsEv>
+ 3ce:	fc cf       	rjmp	.-8      	; 0x3c8 <main+0x8a>
 
-00000252 <_GLOBAL__sub_I_timer>:
+000003d0 <_GLOBAL__sub_I_timer>:
 	}
 }
- 252:	6f ef       	ldi	r22, 0xFF	; 255
- 254:	7f ef       	ldi	r23, 0xFF	; 255
- 256:	81 e0       	ldi	r24, 0x01	; 1
- 258:	90 e0       	ldi	r25, 0x00	; 0
- 25a:	a5 df       	rcall	.-182    	; 0x1a6 <_Z41__static_initialization_and_destruction_0ii>
- 25c:	08 95       	ret
+ 3d0:	6f ef       	ldi	r22, 0xFF	; 255
+ 3d2:	7f ef       	ldi	r23, 0xFF	; 255
+ 3d4:	81 e0       	ldi	r24, 0x01	; 1
+ 3d6:	90 e0       	ldi	r25, 0x00	; 0
+ 3d8:	84 df       	rcall	.-248    	; 0x2e2 <_Z41__static_initialization_and_destruction_0ii>
+ 3da:	08 95       	ret
 
-0000025e <_ZN13StartupScreen18on_transition_fromEv>:
-  this->led_controller.turn_on_led(0);
-  this->led_controller.update_display_to_next_charlieplexing_frame();
-  this->timer.subscribe_to_periodic_callbacks(*this, 1000);
+000003dc <_ZN13StartupScreen18on_transition_fromEv>:
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_2, LONG_PRESS);
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_3, SHORT_PRESS);
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_3, LONG_PRESS);
 }
 
 void StartupScreen::on_transition_from(){
- 25e:	08 95       	ret
+ 3dc:	08 95       	ret
 
-00000260 <_ZN13StartupScreen20notify_about_timeoutEv>:
+000003de <_ZN13StartupScreen20notify_about_timeoutEv>:
   // TODO
 }
 
 void StartupScreen::notify_about_timeout(){
- 260:	08 95       	ret
+ 3de:	08 95       	ret
 
-00000262 <_ZThn2_N13StartupScreen20notify_about_timeoutEv>:
- 262:	08 95       	ret
+000003e0 <_ZThn2_N13StartupScreen20notify_about_timeoutEv>:
+ 3e0:	08 95       	ret
 
-00000264 <_ZN13StartupScreen16on_transition_toEv>:
-#include "../../../include/application_related/screens/StartupScreen.hpp"
-
-StartupScreen::StartupScreen(LEDController& led_controller, ScreenSwitcher& screen_switcher, Timer& timer, Screens& screens) : led_controller(led_controller), screen_switcher(screen_switcher), timer(timer), screens(screens) {};
+000003e2 <_ZN13StartupScreen16on_transition_toEv>:
+, screen_switcher(screen_switcher)
+, timer(timer)
+, button_reader(button_reader)
+, screens(screens) {};
 
 void StartupScreen::on_transition_to(){
- 264:	cf 93       	push	r28
- 266:	df 93       	push	r29
- 268:	ec 01       	movw	r28, r24
+ 3e2:	cf 92       	push	r12
+ 3e4:	df 92       	push	r13
+ 3e6:	ef 92       	push	r14
+ 3e8:	ff 92       	push	r15
+ 3ea:	0f 93       	push	r16
+ 3ec:	1f 93       	push	r17
+ 3ee:	cf 93       	push	r28
+ 3f0:	df 93       	push	r29
+ 3f2:	cd b7       	in	r28, 0x3d	; 61
+ 3f4:	de b7       	in	r29, 0x3e	; 62
+ 3f6:	64 97       	sbiw	r28, 0x14	; 20
+ 3f8:	0f b6       	in	r0, 0x3f	; 63
+ 3fa:	f8 94       	cli
+ 3fc:	de bf       	out	0x3e, r29	; 62
+ 3fe:	0f be       	out	0x3f, r0	; 63
+ 400:	cd bf       	out	0x3d, r28	; 61
+ 402:	8c 01       	movw	r16, r24
   this->led_controller.turn_on_led(0);
- 26a:	60 e0       	ldi	r22, 0x00	; 0
- 26c:	8c 81       	ldd	r24, Y+4	; 0x04
- 26e:	9d 81       	ldd	r25, Y+5	; 0x05
- 270:	65 d0       	rcall	.+202    	; 0x33c <_ZN13LEDController11turn_on_ledEh>
-  this->led_controller.update_display_to_next_charlieplexing_frame();
- 272:	8c 81       	ldd	r24, Y+4	; 0x04
- 274:	9d 81       	ldd	r25, Y+5	; 0x05
- 276:	72 d0       	rcall	.+228    	; 0x35c <_ZN13LEDController43update_display_to_next_charlieplexing_frameEv>
+ 404:	60 e0       	ldi	r22, 0x00	; 0
+ 406:	fc 01       	movw	r30, r24
+ 408:	86 81       	ldd	r24, Z+6	; 0x06
+ 40a:	97 81       	ldd	r25, Z+7	; 0x07
+ 40c:	4b d2       	rcall	.+1174   	; 0x8a4 <_ZN13LEDController11turn_on_ledEh>
   this->timer.subscribe_to_periodic_callbacks(*this, 1000);
- 278:	be 01       	movw	r22, r28
- 27a:	6e 5f       	subi	r22, 0xFE	; 254
- 27c:	7f 4f       	sbci	r23, 0xFF	; 255
- 27e:	48 ee       	ldi	r20, 0xE8	; 232
- 280:	53 e0       	ldi	r21, 0x03	; 3
- 282:	88 85       	ldd	r24, Y+8	; 0x08
- 284:	99 85       	ldd	r25, Y+9	; 0x09
- 286:	11 d1       	rcall	.+546    	; 0x4aa <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>
+ 40e:	b8 01       	movw	r22, r16
+ 410:	6e 5f       	subi	r22, 0xFE	; 254
+ 412:	7f 4f       	sbci	r23, 0xFF	; 255
+ 414:	48 ee       	ldi	r20, 0xE8	; 232
+ 416:	53 e0       	ldi	r21, 0x03	; 3
+ 418:	f8 01       	movw	r30, r16
+ 41a:	82 85       	ldd	r24, Z+10	; 0x0a
+ 41c:	93 85       	ldd	r25, Z+11	; 0x0b
+ 41e:	f8 d2       	rcall	.+1520   	; 0xa10 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, LEFT_BUTTON, SHORT_PRESS);
+ 420:	1c 8a       	std	Y+20, r1	; 0x14
+ 422:	1b 8a       	std	Y+19, r1	; 0x13
+ 424:	78 01       	movw	r14, r16
+ 426:	f4 e0       	ldi	r31, 0x04	; 4
+ 428:	ef 0e       	add	r14, r31
+ 42a:	f1 1c       	adc	r15, r1
+ 42c:	f8 01       	movw	r30, r16
+ 42e:	84 85       	ldd	r24, Z+12	; 0x0c
+ 430:	95 85       	ldd	r25, Z+13	; 0x0d
+ 432:	9e 01       	movw	r18, r28
+ 434:	2c 5e       	subi	r18, 0xEC	; 236
+ 436:	3f 4f       	sbci	r19, 0xFF	; 255
+ 438:	ae 01       	movw	r20, r28
+ 43a:	4d 5e       	subi	r20, 0xED	; 237
+ 43c:	5f 4f       	sbci	r21, 0xFF	; 255
+ 43e:	b7 01       	movw	r22, r14
+ 440:	02 96       	adiw	r24, 0x02	; 2
+ 442:	0a d1       	rcall	.+532    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, LEFT_BUTTON, LONG_PRESS);
+ 444:	dd 24       	eor	r13, r13
+ 446:	d3 94       	inc	r13
+ 448:	da 8a       	std	Y+18, r13	; 0x12
+ 44a:	19 8a       	std	Y+17, r1	; 0x11
+ 44c:	f8 01       	movw	r30, r16
+ 44e:	84 85       	ldd	r24, Z+12	; 0x0c
+ 450:	95 85       	ldd	r25, Z+13	; 0x0d
+ 452:	9e 01       	movw	r18, r28
+ 454:	2e 5e       	subi	r18, 0xEE	; 238
+ 456:	3f 4f       	sbci	r19, 0xFF	; 255
+ 458:	ae 01       	movw	r20, r28
+ 45a:	4f 5e       	subi	r20, 0xEF	; 239
+ 45c:	5f 4f       	sbci	r21, 0xFF	; 255
+ 45e:	b7 01       	movw	r22, r14
+ 460:	02 96       	adiw	r24, 0x02	; 2
+ 462:	fa d0       	rcall	.+500    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, RIGHT_BUTTON, SHORT_PRESS);
+ 464:	18 8a       	std	Y+16, r1	; 0x10
+ 466:	68 94       	set
+ 468:	cc 24       	eor	r12, r12
+ 46a:	c2 f8       	bld	r12, 2
+ 46c:	cf 86       	std	Y+15, r12	; 0x0f
+ 46e:	f8 01       	movw	r30, r16
+ 470:	84 85       	ldd	r24, Z+12	; 0x0c
+ 472:	95 85       	ldd	r25, Z+13	; 0x0d
+ 474:	9e 01       	movw	r18, r28
+ 476:	20 5f       	subi	r18, 0xF0	; 240
+ 478:	3f 4f       	sbci	r19, 0xFF	; 255
+ 47a:	ae 01       	movw	r20, r28
+ 47c:	41 5f       	subi	r20, 0xF1	; 241
+ 47e:	5f 4f       	sbci	r21, 0xFF	; 255
+ 480:	b7 01       	movw	r22, r14
+ 482:	02 96       	adiw	r24, 0x02	; 2
+ 484:	e9 d0       	rcall	.+466    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, RIGHT_BUTTON, LONG_PRESS);
+ 486:	de 86       	std	Y+14, r13	; 0x0e
+ 488:	cd 86       	std	Y+13, r12	; 0x0d
+ 48a:	f8 01       	movw	r30, r16
+ 48c:	84 85       	ldd	r24, Z+12	; 0x0c
+ 48e:	95 85       	ldd	r25, Z+13	; 0x0d
+ 490:	9e 01       	movw	r18, r28
+ 492:	22 5f       	subi	r18, 0xF2	; 242
+ 494:	3f 4f       	sbci	r19, 0xFF	; 255
+ 496:	ae 01       	movw	r20, r28
+ 498:	43 5f       	subi	r20, 0xF3	; 243
+ 49a:	5f 4f       	sbci	r21, 0xFF	; 255
+ 49c:	b7 01       	movw	r22, r14
+ 49e:	02 96       	adiw	r24, 0x02	; 2
+ 4a0:	db d0       	rcall	.+438    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_1, SHORT_PRESS);
+ 4a2:	1c 86       	std	Y+12, r1	; 0x0c
+ 4a4:	db 86       	std	Y+11, r13	; 0x0b
+ 4a6:	f8 01       	movw	r30, r16
+ 4a8:	84 85       	ldd	r24, Z+12	; 0x0c
+ 4aa:	95 85       	ldd	r25, Z+13	; 0x0d
+ 4ac:	9e 01       	movw	r18, r28
+ 4ae:	24 5f       	subi	r18, 0xF4	; 244
+ 4b0:	3f 4f       	sbci	r19, 0xFF	; 255
+ 4b2:	ae 01       	movw	r20, r28
+ 4b4:	45 5f       	subi	r20, 0xF5	; 245
+ 4b6:	5f 4f       	sbci	r21, 0xFF	; 255
+ 4b8:	b7 01       	movw	r22, r14
+ 4ba:	02 96       	adiw	r24, 0x02	; 2
+ 4bc:	cd d0       	rcall	.+410    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_1, LONG_PRESS);
+ 4be:	da 86       	std	Y+10, r13	; 0x0a
+ 4c0:	d9 86       	std	Y+9, r13	; 0x09
+ 4c2:	f8 01       	movw	r30, r16
+ 4c4:	84 85       	ldd	r24, Z+12	; 0x0c
+ 4c6:	95 85       	ldd	r25, Z+13	; 0x0d
+ 4c8:	9e 01       	movw	r18, r28
+ 4ca:	26 5f       	subi	r18, 0xF6	; 246
+ 4cc:	3f 4f       	sbci	r19, 0xFF	; 255
+ 4ce:	ae 01       	movw	r20, r28
+ 4d0:	47 5f       	subi	r20, 0xF7	; 247
+ 4d2:	5f 4f       	sbci	r21, 0xFF	; 255
+ 4d4:	b7 01       	movw	r22, r14
+ 4d6:	02 96       	adiw	r24, 0x02	; 2
+ 4d8:	bf d0       	rcall	.+382    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_2, SHORT_PRESS);
+ 4da:	18 86       	std	Y+8, r1	; 0x08
+ 4dc:	68 94       	set
+ 4de:	cc 24       	eor	r12, r12
+ 4e0:	c1 f8       	bld	r12, 1
+ 4e2:	cf 82       	std	Y+7, r12	; 0x07
+ 4e4:	f8 01       	movw	r30, r16
+ 4e6:	84 85       	ldd	r24, Z+12	; 0x0c
+ 4e8:	95 85       	ldd	r25, Z+13	; 0x0d
+ 4ea:	9e 01       	movw	r18, r28
+ 4ec:	28 5f       	subi	r18, 0xF8	; 248
+ 4ee:	3f 4f       	sbci	r19, 0xFF	; 255
+ 4f0:	ae 01       	movw	r20, r28
+ 4f2:	49 5f       	subi	r20, 0xF9	; 249
+ 4f4:	5f 4f       	sbci	r21, 0xFF	; 255
+ 4f6:	b7 01       	movw	r22, r14
+ 4f8:	02 96       	adiw	r24, 0x02	; 2
+ 4fa:	ae d0       	rcall	.+348    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_2, LONG_PRESS);
+ 4fc:	de 82       	std	Y+6, r13	; 0x06
+ 4fe:	cd 82       	std	Y+5, r12	; 0x05
+ 500:	f8 01       	movw	r30, r16
+ 502:	84 85       	ldd	r24, Z+12	; 0x0c
+ 504:	95 85       	ldd	r25, Z+13	; 0x0d
+ 506:	9e 01       	movw	r18, r28
+ 508:	2a 5f       	subi	r18, 0xFA	; 250
+ 50a:	3f 4f       	sbci	r19, 0xFF	; 255
+ 50c:	ae 01       	movw	r20, r28
+ 50e:	4b 5f       	subi	r20, 0xFB	; 251
+ 510:	5f 4f       	sbci	r21, 0xFF	; 255
+ 512:	b7 01       	movw	r22, r14
+ 514:	02 96       	adiw	r24, 0x02	; 2
+ 516:	a0 d0       	rcall	.+320    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_3, SHORT_PRESS);
+ 518:	1c 82       	std	Y+4, r1	; 0x04
+ 51a:	0f 2e       	mov	r0, r31
+ 51c:	f3 e0       	ldi	r31, 0x03	; 3
+ 51e:	cf 2e       	mov	r12, r31
+ 520:	f0 2d       	mov	r31, r0
+ 522:	cb 82       	std	Y+3, r12	; 0x03
+ 524:	f8 01       	movw	r30, r16
+ 526:	84 85       	ldd	r24, Z+12	; 0x0c
+ 528:	95 85       	ldd	r25, Z+13	; 0x0d
+ 52a:	9e 01       	movw	r18, r28
+ 52c:	2c 5f       	subi	r18, 0xFC	; 252
+ 52e:	3f 4f       	sbci	r19, 0xFF	; 255
+ 530:	ae 01       	movw	r20, r28
+ 532:	4d 5f       	subi	r20, 0xFD	; 253
+ 534:	5f 4f       	sbci	r21, 0xFF	; 255
+ 536:	b7 01       	movw	r22, r14
+ 538:	02 96       	adiw	r24, 0x02	; 2
+ 53a:	8e d0       	rcall	.+284    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
+  this->button_reader.button_event_notifier.subscribe_to_button_press_events(*this, PRESET_BUTTON_3, LONG_PRESS);
+ 53c:	da 82       	std	Y+2, r13	; 0x02
+ 53e:	c9 82       	std	Y+1, r12	; 0x01
+ 540:	f8 01       	movw	r30, r16
+ 542:	84 85       	ldd	r24, Z+12	; 0x0c
+ 544:	95 85       	ldd	r25, Z+13	; 0x0d
+ 546:	9e 01       	movw	r18, r28
+ 548:	2e 5f       	subi	r18, 0xFE	; 254
+ 54a:	3f 4f       	sbci	r19, 0xFF	; 255
+ 54c:	ae 01       	movw	r20, r28
+ 54e:	4f 5f       	subi	r20, 0xFF	; 255
+ 550:	5f 4f       	sbci	r21, 0xFF	; 255
+ 552:	b7 01       	movw	r22, r14
+ 554:	02 96       	adiw	r24, 0x02	; 2
+ 556:	80 d0       	rcall	.+256    	; 0x658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>
 }
- 288:	df 91       	pop	r29
- 28a:	cf 91       	pop	r28
- 28c:	08 95       	ret
+ 558:	64 96       	adiw	r28, 0x14	; 20
+ 55a:	0f b6       	in	r0, 0x3f	; 63
+ 55c:	f8 94       	cli
+ 55e:	de bf       	out	0x3e, r29	; 62
+ 560:	0f be       	out	0x3f, r0	; 63
+ 562:	cd bf       	out	0x3d, r28	; 61
+ 564:	df 91       	pop	r29
+ 566:	cf 91       	pop	r28
+ 568:	1f 91       	pop	r17
+ 56a:	0f 91       	pop	r16
+ 56c:	ff 90       	pop	r15
+ 56e:	ef 90       	pop	r14
+ 570:	df 90       	pop	r13
+ 572:	cf 90       	pop	r12
+ 574:	08 95       	ret
 
-0000028e <_ZN13StartupScreenC1ER13LEDControllerR14ScreenSwitcherR5TimerR7Screens>:
+00000576 <_ZN13StartupScreen25notify_about_button_pressERK6ButtonRK8Duration>:
+void StartupScreen::notify_about_timeout(){
+	
+}
+
+void StartupScreen::notify_about_button_press(const Button& pressed_button, const Duration& pressing_duration){
+	this->led_controller.turn_off_led(pressed_button);
+ 576:	fb 01       	movw	r30, r22
+ 578:	60 81       	ld	r22, Z
+ 57a:	fc 01       	movw	r30, r24
+ 57c:	86 81       	ldd	r24, Z+6	; 0x06
+ 57e:	97 81       	ldd	r25, Z+7	; 0x07
+ 580:	a1 d1       	rcall	.+834    	; 0x8c4 <_ZN13LEDController12turn_off_ledEh>
+ 582:	08 95       	ret
+
+00000584 <_ZThn4_N13StartupScreen25notify_about_button_pressERK6ButtonRK8Duration>:
+ 584:	04 97       	sbiw	r24, 0x04	; 4
+ 586:	f7 df       	rcall	.-18     	; 0x576 <_ZN13StartupScreen25notify_about_button_pressERK6ButtonRK8Duration>
+ 588:	08 95       	ret
+
+0000058a <_ZN13StartupScreenC1ER13LEDControllerR14ScreenSwitcherR5TimerR12ButtonReaderR7Screens>:
 #include "../../../include/application_related/screens/StartupScreen.hpp"
 
-StartupScreen::StartupScreen(LEDController& led_controller, ScreenSwitcher& screen_switcher, Timer& timer, Screens& screens) : led_controller(led_controller), screen_switcher(screen_switcher), timer(timer), screens(screens) {};
- 28e:	0f 93       	push	r16
- 290:	1f 93       	push	r17
- 292:	fc 01       	movw	r30, r24
- 294:	84 e6       	ldi	r24, 0x64	; 100
- 296:	90 e0       	ldi	r25, 0x00	; 0
- 298:	91 83       	std	Z+1, r25	; 0x01
- 29a:	80 83       	st	Z, r24
- 29c:	8e e6       	ldi	r24, 0x6E	; 110
- 29e:	90 e0       	ldi	r25, 0x00	; 0
- 2a0:	93 83       	std	Z+3, r25	; 0x03
- 2a2:	82 83       	std	Z+2, r24	; 0x02
- 2a4:	75 83       	std	Z+5, r23	; 0x05
- 2a6:	64 83       	std	Z+4, r22	; 0x04
- 2a8:	57 83       	std	Z+7, r21	; 0x07
- 2aa:	46 83       	std	Z+6, r20	; 0x06
- 2ac:	31 87       	std	Z+9, r19	; 0x09
- 2ae:	20 87       	std	Z+8, r18	; 0x08
- 2b0:	13 87       	std	Z+11, r17	; 0x0b
- 2b2:	02 87       	std	Z+10, r16	; 0x0a
- 2b4:	1f 91       	pop	r17
- 2b6:	0f 91       	pop	r16
- 2b8:	08 95       	ret
+StartupScreen::StartupScreen(LEDController& led_controller, ScreenSwitcher& screen_switcher, Timer& timer, ButtonReader& button_reader, Screens& screens) 
+ 58a:	ef 92       	push	r14
+ 58c:	ff 92       	push	r15
+ 58e:	0f 93       	push	r16
+ 590:	1f 93       	push	r17
+ 592:	fc 01       	movw	r30, r24
+: led_controller(led_controller)
+, screen_switcher(screen_switcher)
+, timer(timer)
+, button_reader(button_reader)
+, screens(screens) {};
+ 594:	84 e6       	ldi	r24, 0x64	; 100
+ 596:	90 e0       	ldi	r25, 0x00	; 0
+ 598:	91 83       	std	Z+1, r25	; 0x01
+ 59a:	80 83       	st	Z, r24
+ 59c:	80 e7       	ldi	r24, 0x70	; 112
+ 59e:	90 e0       	ldi	r25, 0x00	; 0
+ 5a0:	93 83       	std	Z+3, r25	; 0x03
+ 5a2:	82 83       	std	Z+2, r24	; 0x02
+ 5a4:	86 e7       	ldi	r24, 0x76	; 118
+ 5a6:	90 e0       	ldi	r25, 0x00	; 0
+ 5a8:	95 83       	std	Z+5, r25	; 0x05
+ 5aa:	84 83       	std	Z+4, r24	; 0x04
+ 5ac:	77 83       	std	Z+7, r23	; 0x07
+ 5ae:	66 83       	std	Z+6, r22	; 0x06
+ 5b0:	51 87       	std	Z+9, r21	; 0x09
+ 5b2:	40 87       	std	Z+8, r20	; 0x08
+ 5b4:	33 87       	std	Z+11, r19	; 0x0b
+ 5b6:	22 87       	std	Z+10, r18	; 0x0a
+ 5b8:	15 87       	std	Z+13, r17	; 0x0d
+ 5ba:	04 87       	std	Z+12, r16	; 0x0c
+ 5bc:	f7 86       	std	Z+15, r15	; 0x0f
+ 5be:	e6 86       	std	Z+14, r14	; 0x0e
+ 5c0:	1f 91       	pop	r17
+ 5c2:	0f 91       	pop	r16
+ 5c4:	ff 90       	pop	r15
+ 5c6:	ef 90       	pop	r14
+ 5c8:	08 95       	ret
 
-000002ba <_ZN7ScreensC1ER13LEDControllerR14ScreenSwitcherR5Timer>:
+000005ca <_ZN7ScreensC1ER13LEDControllerR14ScreenSwitcherR5TimerR12ButtonReader>:
 #include "../../include/application_related/Screens.hpp"
 
-Screens::Screens(LEDController& led_controller, ScreenSwitcher& screen_switcher, Timer& timer): startup_screen(led_controller, screen_switcher, timer, *this) {}
- 2ba:	0f 93       	push	r16
- 2bc:	1f 93       	push	r17
- 2be:	8c 01       	movw	r16, r24
- 2c0:	e6 df       	rcall	.-52     	; 0x28e <_ZN13StartupScreenC1ER13LEDControllerR14ScreenSwitcherR5TimerR7Screens>
- 2c2:	1f 91       	pop	r17
- 2c4:	0f 91       	pop	r16
- 2c6:	08 95       	ret
+Screens::Screens(LEDController& led_controller, ScreenSwitcher& screen_switcher, Timer& timer, ButtonReader& button_reader): 
+ 5ca:	ef 92       	push	r14
+ 5cc:	ff 92       	push	r15
+ 5ce:	0f 93       	push	r16
+ 5d0:	1f 93       	push	r17
+startup_screen(led_controller, screen_switcher, timer, button_reader, *this) 
+ 5d2:	7c 01       	movw	r14, r24
+ 5d4:	da df       	rcall	.-76     	; 0x58a <_ZN13StartupScreenC1ER13LEDControllerR14ScreenSwitcherR5TimerR12ButtonReaderR7Screens>
+{
+};
+ 5d6:	1f 91       	pop	r17
+ 5d8:	0f 91       	pop	r16
+ 5da:	ff 90       	pop	r15
+ 5dc:	ef 90       	pop	r14
+ 5de:	08 95       	ret
 
-000002c8 <_ZN14ScreenSwitcherC1Ev>:
+000005e0 <_ZN14ScreenSwitcherC1Ev>:
 #include "../../include/application_related/ScreenSwitcher.hpp"
 
 ScreenSwitcher::ScreenSwitcher(): current_screen(nullptr) {};
- 2c8:	fc 01       	movw	r30, r24
- 2ca:	11 82       	std	Z+1, r1	; 0x01
- 2cc:	10 82       	st	Z, r1
- 2ce:	08 95       	ret
+ 5e0:	fc 01       	movw	r30, r24
+ 5e2:	11 82       	std	Z+1, r1	; 0x01
+ 5e4:	10 82       	st	Z, r1
+ 5e6:	08 95       	ret
 
-000002d0 <_ZN14ScreenSwitcher13switch_screenER6Screen>:
+000005e8 <_ZN14ScreenSwitcher13switch_screenER6Screen>:
 
 void ScreenSwitcher::switch_screen(Screen& new_screen){
- 2d0:	0f 93       	push	r16
- 2d2:	1f 93       	push	r17
- 2d4:	cf 93       	push	r28
- 2d6:	df 93       	push	r29
- 2d8:	8c 01       	movw	r16, r24
- 2da:	eb 01       	movw	r28, r22
+ 5e8:	0f 93       	push	r16
+ 5ea:	1f 93       	push	r17
+ 5ec:	cf 93       	push	r28
+ 5ee:	df 93       	push	r29
+ 5f0:	8c 01       	movw	r16, r24
+ 5f2:	eb 01       	movw	r28, r22
 	if (this->current_screen != nullptr){
- 2dc:	dc 01       	movw	r26, r24
- 2de:	8d 91       	ld	r24, X+
- 2e0:	9c 91       	ld	r25, X
- 2e2:	00 97       	sbiw	r24, 0x00	; 0
- 2e4:	39 f0       	breq	.+14     	; 0x2f4 <_ZN14ScreenSwitcher13switch_screenER6Screen+0x24>
+ 5f4:	dc 01       	movw	r26, r24
+ 5f6:	8d 91       	ld	r24, X+
+ 5f8:	9c 91       	ld	r25, X
+ 5fa:	00 97       	sbiw	r24, 0x00	; 0
+ 5fc:	39 f0       	breq	.+14     	; 0x60c <_ZN14ScreenSwitcher13switch_screenER6Screen+0x24>
 		this->current_screen->on_transition_from();
- 2e6:	dc 01       	movw	r26, r24
- 2e8:	ed 91       	ld	r30, X+
- 2ea:	fc 91       	ld	r31, X
- 2ec:	02 80       	ldd	r0, Z+2	; 0x02
- 2ee:	f3 81       	ldd	r31, Z+3	; 0x03
- 2f0:	e0 2d       	mov	r30, r0
- 2f2:	09 95       	icall
+ 5fe:	dc 01       	movw	r26, r24
+ 600:	ed 91       	ld	r30, X+
+ 602:	fc 91       	ld	r31, X
+ 604:	02 80       	ldd	r0, Z+2	; 0x02
+ 606:	f3 81       	ldd	r31, Z+3	; 0x03
+ 608:	e0 2d       	mov	r30, r0
+ 60a:	09 95       	icall
 	}
 	new_screen.on_transition_to();
- 2f4:	e8 81       	ld	r30, Y
- 2f6:	f9 81       	ldd	r31, Y+1	; 0x01
- 2f8:	01 90       	ld	r0, Z+
- 2fa:	f0 81       	ld	r31, Z
- 2fc:	e0 2d       	mov	r30, r0
- 2fe:	ce 01       	movw	r24, r28
- 300:	09 95       	icall
+ 60c:	e8 81       	ld	r30, Y
+ 60e:	f9 81       	ldd	r31, Y+1	; 0x01
+ 610:	01 90       	ld	r0, Z+
+ 612:	f0 81       	ld	r31, Z
+ 614:	e0 2d       	mov	r30, r0
+ 616:	ce 01       	movw	r24, r28
+ 618:	09 95       	icall
 	this->current_screen = &new_screen;
- 302:	f8 01       	movw	r30, r16
- 304:	d1 83       	std	Z+1, r29	; 0x01
- 306:	c0 83       	st	Z, r28
+ 61a:	f8 01       	movw	r30, r16
+ 61c:	d1 83       	std	Z+1, r29	; 0x01
+ 61e:	c0 83       	st	Z, r28
 }
- 308:	df 91       	pop	r29
- 30a:	cf 91       	pop	r28
- 30c:	1f 91       	pop	r17
- 30e:	0f 91       	pop	r16
- 310:	08 95       	ret
+ 620:	df 91       	pop	r29
+ 622:	cf 91       	pop	r28
+ 624:	1f 91       	pop	r17
+ 626:	0f 91       	pop	r16
+ 628:	08 95       	ret
 
-00000312 <_ZN13LEDControllerC1Ev>:
+0000062a <_ZN19ButtonEventNotifierC1Ev>:
+void ButtonEventNotifier::subscribe_to_button_press_events(ButtonEventHandler& subscriber, const Button& pressed_button, const Duration& pressing_duration){
+	this->subscribers[pressed_button][pressing_duration] = &subscriber;
+};
 
-void LEDController::turn_off_led(uint8_t led_number){
-  if (this->led_number_is_valid(led_number)){
+void ButtonEventNotifier::remove_all_subscriptions(){
+	for (int i = 0; i < NUMBER_OF_BUTTONS; i++){
+ 62a:	44 e0       	ldi	r20, 0x04	; 4
+ 62c:	50 e0       	ldi	r21, 0x00	; 0
+ 62e:	4f 3f       	cpi	r20, 0xFF	; 255
+ 630:	2f ef       	ldi	r18, 0xFF	; 255
+ 632:	52 07       	cpc	r21, r18
+ 634:	81 f0       	breq	.+32     	; 0x656 <_ZN19ButtonEventNotifierC1Ev+0x2c>
+ 636:	fc 01       	movw	r30, r24
+ 638:	21 e0       	ldi	r18, 0x01	; 1
+ 63a:	30 e0       	ldi	r19, 0x00	; 0
+ 63c:	2f 3f       	cpi	r18, 0xFF	; 255
+ 63e:	6f ef       	ldi	r22, 0xFF	; 255
+ 640:	36 07       	cpc	r19, r22
+ 642:	29 f0       	breq	.+10     	; 0x64e <_ZN19ButtonEventNotifierC1Ev+0x24>
+ 644:	11 92       	st	Z+, r1
+ 646:	11 92       	st	Z+, r1
+ 648:	21 50       	subi	r18, 0x01	; 1
+ 64a:	31 09       	sbc	r19, r1
+ 64c:	f7 cf       	rjmp	.-18     	; 0x63c <_ZN19ButtonEventNotifierC1Ev+0x12>
+ 64e:	04 96       	adiw	r24, 0x04	; 4
+ 650:	41 50       	subi	r20, 0x01	; 1
+ 652:	51 09       	sbc	r21, r1
+ 654:	ec cf       	rjmp	.-40     	; 0x62e <_ZN19ButtonEventNotifierC1Ev+0x4>
+ 656:	08 95       	ret
+
+00000658 <_ZN19ButtonEventNotifier32subscribe_to_button_press_eventsER18ButtonEventHandlerRK6ButtonRK8Duration>:
+ 658:	f9 01       	movw	r30, r18
+ 65a:	da 01       	movw	r26, r20
+ 65c:	3c 91       	ld	r19, X
+ 65e:	23 2f       	mov	r18, r19
+ 660:	30 e0       	ldi	r19, 0x00	; 0
+ 662:	40 81       	ld	r20, Z
+ 664:	22 0f       	add	r18, r18
+ 666:	33 1f       	adc	r19, r19
+ 668:	24 0f       	add	r18, r20
+ 66a:	31 1d       	adc	r19, r1
+ 66c:	22 0f       	add	r18, r18
+ 66e:	33 1f       	adc	r19, r19
+ 670:	82 0f       	add	r24, r18
+ 672:	93 1f       	adc	r25, r19
+ 674:	fc 01       	movw	r30, r24
+ 676:	71 83       	std	Z+1, r23	; 0x01
+ 678:	60 83       	st	Z, r22
+ 67a:	08 95       	ret
+
+0000067c <_ZN19ButtonEventNotifier25notify_about_button_pressERK6ButtonRK8Duration>:
+		}
+	}
+};
+
+void ButtonEventNotifier::notify_about_button_press(const Button& pressed_button, const Duration& pressing_duration){
+	if (this->subscribers[pressed_button][pressing_duration] != nullptr){
+ 67c:	db 01       	movw	r26, r22
+ 67e:	2c 91       	ld	r18, X
+ 680:	30 e0       	ldi	r19, 0x00	; 0
+ 682:	da 01       	movw	r26, r20
+ 684:	ec 91       	ld	r30, X
+ 686:	22 0f       	add	r18, r18
+ 688:	33 1f       	adc	r19, r19
+ 68a:	2e 0f       	add	r18, r30
+ 68c:	31 1d       	adc	r19, r1
+ 68e:	22 0f       	add	r18, r18
+ 690:	33 1f       	adc	r19, r19
+ 692:	82 0f       	add	r24, r18
+ 694:	93 1f       	adc	r25, r19
+ 696:	fc 01       	movw	r30, r24
+ 698:	80 81       	ld	r24, Z
+ 69a:	91 81       	ldd	r25, Z+1	; 0x01
+ 69c:	00 97       	sbiw	r24, 0x00	; 0
+ 69e:	39 f0       	breq	.+14     	; 0x6ae <_ZN19ButtonEventNotifier25notify_about_button_pressERK6ButtonRK8Duration+0x32>
+		this->subscribers[pressed_button][pressing_duration]->notify_about_button_press(pressed_button, pressing_duration);
+ 6a0:	dc 01       	movw	r26, r24
+ 6a2:	ed 91       	ld	r30, X+
+ 6a4:	fc 91       	ld	r31, X
+ 6a6:	01 90       	ld	r0, Z+
+ 6a8:	f0 81       	ld	r31, Z
+ 6aa:	e0 2d       	mov	r30, r0
+ 6ac:	09 95       	icall
+ 6ae:	08 95       	ret
+
+000006b0 <_ZN12ButtonReaderC1Ev>:
+#include "../../../include/hardware_related/adc/adc_utilities.h"
+#include "../../../include/hardware_related/buttons/button_multiplexing.h"
+#include "../../../include/hardware_constants.h"
+
+
+ButtonReader::ButtonReader(): 
+ 6b0:	cf 93       	push	r28
+ 6b2:	df 93       	push	r29
+ 6b4:	ec 01       	movw	r28, r24
+	button_event_notifier()
+	, button_counts()
+	, debounced_counts()
+	, button_debounced()
+	, button_held()
+	, button_tapped() 
+ 6b6:	2c e7       	ldi	r18, 0x7C	; 124
+ 6b8:	30 e0       	ldi	r19, 0x00	; 0
+ 6ba:	fc 01       	movw	r30, r24
+ 6bc:	21 93       	st	Z+, r18
+ 6be:	31 93       	st	Z+, r19
+ 6c0:	cf 01       	movw	r24, r30
+ 6c2:	b3 df       	rcall	.-154    	; 0x62a <_ZN19ButtonEventNotifierC1Ev>
+ 6c4:	fe 01       	movw	r30, r28
+ 6c6:	76 96       	adiw	r30, 0x16	; 22
+ 6c8:	84 e0       	ldi	r24, 0x04	; 4
+ 6ca:	90 e0       	ldi	r25, 0x00	; 0
+ 6cc:	8f 3f       	cpi	r24, 0xFF	; 255
+ 6ce:	2f ef       	ldi	r18, 0xFF	; 255
+ 6d0:	92 07       	cpc	r25, r18
+ 6d2:	19 f0       	breq	.+6      	; 0x6da <_ZN12ButtonReaderC1Ev+0x2a>
+ 6d4:	11 92       	st	Z+, r1
+ 6d6:	01 97       	sbiw	r24, 0x01	; 1
+ 6d8:	f9 cf       	rjmp	.-14     	; 0x6cc <_ZN12ButtonReaderC1Ev+0x1c>
+ 6da:	fe 01       	movw	r30, r28
+ 6dc:	7b 96       	adiw	r30, 0x1b	; 27
+ 6de:	84 e0       	ldi	r24, 0x04	; 4
+ 6e0:	90 e0       	ldi	r25, 0x00	; 0
+ 6e2:	8f 3f       	cpi	r24, 0xFF	; 255
+ 6e4:	2f ef       	ldi	r18, 0xFF	; 255
+ 6e6:	92 07       	cpc	r25, r18
+ 6e8:	19 f0       	breq	.+6      	; 0x6f0 <_ZN12ButtonReaderC1Ev+0x40>
+ 6ea:	11 92       	st	Z+, r1
+ 6ec:	01 97       	sbiw	r24, 0x01	; 1
+ 6ee:	f9 cf       	rjmp	.-14     	; 0x6e2 <_ZN12ButtonReaderC1Ev+0x32>
+ 6f0:	fe 01       	movw	r30, r28
+ 6f2:	b0 96       	adiw	r30, 0x20	; 32
+ 6f4:	84 e0       	ldi	r24, 0x04	; 4
+ 6f6:	90 e0       	ldi	r25, 0x00	; 0
+ 6f8:	8f 3f       	cpi	r24, 0xFF	; 255
+ 6fa:	2f ef       	ldi	r18, 0xFF	; 255
+ 6fc:	92 07       	cpc	r25, r18
+ 6fe:	19 f0       	breq	.+6      	; 0x706 <_ZN12ButtonReaderC1Ev+0x56>
+ 700:	11 92       	st	Z+, r1
+ 702:	01 97       	sbiw	r24, 0x01	; 1
+ 704:	f9 cf       	rjmp	.-14     	; 0x6f8 <_ZN12ButtonReaderC1Ev+0x48>
+ 706:	fe 01       	movw	r30, r28
+ 708:	b5 96       	adiw	r30, 0x25	; 37
+ 70a:	84 e0       	ldi	r24, 0x04	; 4
+ 70c:	90 e0       	ldi	r25, 0x00	; 0
+ 70e:	8f 3f       	cpi	r24, 0xFF	; 255
+ 710:	2f ef       	ldi	r18, 0xFF	; 255
+ 712:	92 07       	cpc	r25, r18
+ 714:	19 f0       	breq	.+6      	; 0x71c <_ZN12ButtonReaderC1Ev+0x6c>
+ 716:	11 92       	st	Z+, r1
+ 718:	01 97       	sbiw	r24, 0x01	; 1
+ 71a:	f9 cf       	rjmp	.-14     	; 0x70e <_ZN12ButtonReaderC1Ev+0x5e>
+ 71c:	fe 01       	movw	r30, r28
+ 71e:	ba 96       	adiw	r30, 0x2a	; 42
+ 720:	84 e0       	ldi	r24, 0x04	; 4
+ 722:	90 e0       	ldi	r25, 0x00	; 0
+ 724:	8f 3f       	cpi	r24, 0xFF	; 255
+ 726:	2f ef       	ldi	r18, 0xFF	; 255
+ 728:	92 07       	cpc	r25, r18
+ 72a:	19 f0       	breq	.+6      	; 0x732 <_ZN12ButtonReaderC1Ev+0x82>
+ 72c:	11 92       	st	Z+, r1
+ 72e:	01 97       	sbiw	r24, 0x01	; 1
+ 730:	f9 cf       	rjmp	.-14     	; 0x724 <_ZN12ButtonReaderC1Ev+0x74>
+ 732:	80 e0       	ldi	r24, 0x00	; 0
+ 734:	90 e0       	ldi	r25, 0x00	; 0
+{
+	for (int i = 0; i < NUMBER_OF_BUTTONS; i++){
+ 736:	85 30       	cpi	r24, 0x05	; 5
+ 738:	91 05       	cpc	r25, r1
+ 73a:	54 f4       	brge	.+20     	; 0x750 <_ZN12ButtonReaderC1Ev+0xa0>
+		button_counts[i] = 0;
+ 73c:	fe 01       	movw	r30, r28
+ 73e:	e8 0f       	add	r30, r24
+ 740:	f9 1f       	adc	r31, r25
+ 742:	16 8a       	std	Z+22, r1	; 0x16
+		debounced_counts[i] = 0;
+ 744:	13 8e       	std	Z+27, r1	; 0x1b
+		button_debounced[i] = 0;
+ 746:	10 a2       	std	Z+32, r1	; 0x20
+		button_held[i] = 0;
+ 748:	15 a2       	std	Z+37, r1	; 0x25
+		button_tapped[i] = 0;
+ 74a:	12 a6       	std	Z+42, r1	; 0x2a
+	, debounced_counts()
+	, button_debounced()
+	, button_held()
+	, button_tapped() 
+{
+	for (int i = 0; i < NUMBER_OF_BUTTONS; i++){
+ 74c:	01 96       	adiw	r24, 0x01	; 1
+ 74e:	f3 cf       	rjmp	.-26     	; 0x736 <_ZN12ButtonReaderC1Ev+0x86>
+		debounced_counts[i] = 0;
+		button_debounced[i] = 0;
+		button_held[i] = 0;
+		button_tapped[i] = 0;
+	}
+};
+ 750:	df 91       	pop	r29
+ 752:	cf 91       	pop	r28
+ 754:	08 95       	ret
+
+00000756 <_ZN12ButtonReader19initialize_hardwareEv>:
+	
+void ButtonReader::initialize_hardware(){
+ 756:	0f 93       	push	r16
+	// Set up ADC on chosen pin, in Free Running Mode, with no Interrupts
+	// and the chosen prescaler
+	set_up_adc(BUTTON_ADC_PIN, 0, 1, 0, ADC_PRESCALER_VALUE);	
+ 758:	07 e0       	ldi	r16, 0x07	; 7
+ 75a:	20 e0       	ldi	r18, 0x00	; 0
+ 75c:	41 e0       	ldi	r20, 0x01	; 1
+ 75e:	60 e0       	ldi	r22, 0x00	; 0
+ 760:	85 e0       	ldi	r24, 0x05	; 5
+ 762:	86 dc       	rcall	.-1780   	; 0x70 <set_up_adc>
+};
+ 764:	0f 91       	pop	r16
+ 766:	08 95       	ret
+
+00000768 <_ZN12ButtonReader33start_continously_reading_buttonsER5Timer>:
+
+void ButtonReader::start_continously_reading_buttons(Timer& timer){
+ 768:	9c 01       	movw	r18, r24
+ 76a:	cb 01       	movw	r24, r22
+	timer.subscribe_to_periodic_callbacks(*this, BUTTON_SAMPLE_RATE_MS);
+ 76c:	45 e0       	ldi	r20, 0x05	; 5
+ 76e:	50 e0       	ldi	r21, 0x00	; 0
+ 770:	b9 01       	movw	r22, r18
+ 772:	4e d1       	rcall	.+668    	; 0xa10 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>
+ 774:	08 95       	ret
+
+00000776 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv>:
+};
+
+void ButtonReader::send_out_new_button_related_notifications(){
+ 776:	ef 92       	push	r14
+ 778:	ff 92       	push	r15
+ 77a:	0f 93       	push	r16
+ 77c:	1f 93       	push	r17
+ 77e:	cf 93       	push	r28
+ 780:	df 93       	push	r29
+ 782:	00 d0       	rcall	.+0      	; 0x784 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv+0xe>
+ 784:	1f 92       	push	r1
+ 786:	cd b7       	in	r28, 0x3d	; 61
+ 788:	de b7       	in	r29, 0x3e	; 62
+ 78a:	7c 01       	movw	r14, r24
+	for (int i = 0; i < NUMBER_OF_BUTTONS; i++){
+ 78c:	00 e0       	ldi	r16, 0x00	; 0
+ 78e:	10 e0       	ldi	r17, 0x00	; 0
+ 790:	05 30       	cpi	r16, 0x05	; 5
+ 792:	11 05       	cpc	r17, r1
+ 794:	6c f5       	brge	.+90     	; 0x7f0 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv+0x7a>
+		// The corresponding integer values for each entry in the Button enum
+		// follows the exact same numbering as the index counter. 
+		Button current_button_enum_value = (Button) i;
+ 796:	0b 83       	std	Y+3, r16	; 0x03
+		if (this->button_tapped[i]){
+ 798:	f7 01       	movw	r30, r14
+ 79a:	e0 0f       	add	r30, r16
+ 79c:	f1 1f       	adc	r31, r17
+ 79e:	82 a5       	ldd	r24, Z+42	; 0x2a
+ 7a0:	88 23       	and	r24, r24
+ 7a2:	71 f0       	breq	.+28     	; 0x7c0 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv+0x4a>
+			this->button_tapped[i] = 0;
+ 7a4:	f7 01       	movw	r30, r14
+ 7a6:	e0 0f       	add	r30, r16
+ 7a8:	f1 1f       	adc	r31, r17
+ 7aa:	12 a6       	std	Z+42, r1	; 0x2a
+			this->button_event_notifier.notify_about_button_press(current_button_enum_value, SHORT_PRESS);
+ 7ac:	1a 82       	std	Y+2, r1	; 0x02
+ 7ae:	ae 01       	movw	r20, r28
+ 7b0:	4e 5f       	subi	r20, 0xFE	; 254
+ 7b2:	5f 4f       	sbci	r21, 0xFF	; 255
+ 7b4:	be 01       	movw	r22, r28
+ 7b6:	6d 5f       	subi	r22, 0xFD	; 253
+ 7b8:	7f 4f       	sbci	r23, 0xFF	; 255
+ 7ba:	c7 01       	movw	r24, r14
+ 7bc:	02 96       	adiw	r24, 0x02	; 2
+ 7be:	5e df       	rcall	.-324    	; 0x67c <_ZN19ButtonEventNotifier25notify_about_button_pressERK6ButtonRK8Duration>
+		}
+		if (this->button_held[i]){
+ 7c0:	f7 01       	movw	r30, r14
+ 7c2:	e0 0f       	add	r30, r16
+ 7c4:	f1 1f       	adc	r31, r17
+ 7c6:	85 a1       	ldd	r24, Z+37	; 0x25
+ 7c8:	88 23       	and	r24, r24
+ 7ca:	79 f0       	breq	.+30     	; 0x7ea <_ZN12ButtonReader41send_out_new_button_related_notificationsEv+0x74>
+			this->button_held[i] = 0;
+ 7cc:	f7 01       	movw	r30, r14
+ 7ce:	e0 0f       	add	r30, r16
+ 7d0:	f1 1f       	adc	r31, r17
+ 7d2:	15 a2       	std	Z+37, r1	; 0x25
+			this->button_event_notifier.notify_about_button_press(current_button_enum_value, LONG_PRESS);
+ 7d4:	81 e0       	ldi	r24, 0x01	; 1
+ 7d6:	89 83       	std	Y+1, r24	; 0x01
+ 7d8:	ae 01       	movw	r20, r28
+ 7da:	4f 5f       	subi	r20, 0xFF	; 255
+ 7dc:	5f 4f       	sbci	r21, 0xFF	; 255
+ 7de:	be 01       	movw	r22, r28
+ 7e0:	6d 5f       	subi	r22, 0xFD	; 253
+ 7e2:	7f 4f       	sbci	r23, 0xFF	; 255
+ 7e4:	c7 01       	movw	r24, r14
+ 7e6:	02 96       	adiw	r24, 0x02	; 2
+ 7e8:	49 df       	rcall	.-366    	; 0x67c <_ZN19ButtonEventNotifier25notify_about_button_pressERK6ButtonRK8Duration>
+void ButtonReader::start_continously_reading_buttons(Timer& timer){
+	timer.subscribe_to_periodic_callbacks(*this, BUTTON_SAMPLE_RATE_MS);
+};
+
+void ButtonReader::send_out_new_button_related_notifications(){
+	for (int i = 0; i < NUMBER_OF_BUTTONS; i++){
+ 7ea:	0f 5f       	subi	r16, 0xFF	; 255
+ 7ec:	1f 4f       	sbci	r17, 0xFF	; 255
+ 7ee:	d0 cf       	rjmp	.-96     	; 0x790 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv+0x1a>
+		if (this->button_held[i]){
+			this->button_held[i] = 0;
+			this->button_event_notifier.notify_about_button_press(current_button_enum_value, LONG_PRESS);
+		}
+	}
+};
+ 7f0:	0f 90       	pop	r0
+ 7f2:	0f 90       	pop	r0
+ 7f4:	0f 90       	pop	r0
+ 7f6:	df 91       	pop	r29
+ 7f8:	cf 91       	pop	r28
+ 7fa:	1f 91       	pop	r17
+ 7fc:	0f 91       	pop	r16
+ 7fe:	ff 90       	pop	r15
+ 800:	ef 90       	pop	r14
+ 802:	08 95       	ret
+
+00000804 <_ZN12ButtonReader20notify_about_timeoutEv>:
+
+void ButtonReader::notify_about_timeout() {
+ 804:	ef 92       	push	r14
+ 806:	0f 93       	push	r16
+ 808:	1f 93       	push	r17
+ 80a:	cf 93       	push	r28
+ 80c:	df 93       	push	r29
+ 80e:	ec 01       	movw	r28, r24
+	uint8_t current_adc_value = read_current_adc_value();
+ 810:	61 dc       	rcall	.-1854   	; 0xd4 <read_current_adc_value>
+	uint8_t current_adc_button = get_current_adc_button(current_adc_value);
+ 812:	bf dc       	rcall	.-1666   	; 0x192 <get_current_adc_button>
+	update_button_states(this->button_counts, this->debounced_counts, this->button_debounced, 
+ 814:	8e 01       	movw	r16, r28
+ 816:	0b 5d       	subi	r16, 0xDB	; 219
+ 818:	1f 4f       	sbci	r17, 0xFF	; 255
+ 81a:	9e 01       	movw	r18, r28
+ 81c:	26 5d       	subi	r18, 0xD6	; 214
+ 81e:	3f 4f       	sbci	r19, 0xFF	; 255
+ 820:	ae 01       	movw	r20, r28
+ 822:	40 5e       	subi	r20, 0xE0	; 224
+ 824:	5f 4f       	sbci	r21, 0xFF	; 255
+ 826:	be 01       	movw	r22, r28
+ 828:	65 5e       	subi	r22, 0xE5	; 229
+ 82a:	7f 4f       	sbci	r23, 0xFF	; 255
+	this->button_tapped, this->button_held, current_adc_button);
+ 82c:	e8 2e       	mov	r14, r24
+ 82e:	ce 01       	movw	r24, r28
+ 830:	46 96       	adiw	r24, 0x16	; 22
+ 832:	57 dc       	rcall	.-1874   	; 0xe2 <update_button_states>
+	this->send_out_new_button_related_notifications();
+ 834:	ce 01       	movw	r24, r28
+ 836:	9f df       	rcall	.-194    	; 0x776 <_ZN12ButtonReader41send_out_new_button_related_notificationsEv>
+ 838:	df 91       	pop	r29
+ 83a:	cf 91       	pop	r28
+ 83c:	1f 91       	pop	r17
+ 83e:	0f 91       	pop	r16
+ 840:	ef 90       	pop	r14
+ 842:	08 95       	ret
+
+00000844 <_ZN13LEDController20notify_about_timeoutEv>:
 	led_is_turned_on[led_number] = false;
   }
 }
- 312:	fc 01       	movw	r30, r24
- 314:	10 8a       	std	Z+16, r1	; 0x10
- 316:	17 86       	std	Z+15, r1	; 0x0f
- 318:	20 e0       	ldi	r18, 0x00	; 0
- 31a:	30 e0       	ldi	r19, 0x00	; 0
- 31c:	2f 30       	cpi	r18, 0x0F	; 15
- 31e:	31 05       	cpc	r19, r1
- 320:	3c f4       	brge	.+14     	; 0x330 <_ZN13LEDControllerC1Ev+0x1e>
- 322:	fc 01       	movw	r30, r24
- 324:	e2 0f       	add	r30, r18
- 326:	f3 1f       	adc	r31, r19
- 328:	10 82       	st	Z, r1
- 32a:	2f 5f       	subi	r18, 0xFF	; 255
- 32c:	3f 4f       	sbci	r19, 0xFF	; 255
- 32e:	f6 cf       	rjmp	.-20     	; 0x31c <_ZN13LEDControllerC1Ev+0xa>
- 330:	08 95       	ret
-
-00000332 <_ZN13LEDController19led_number_is_validEh>:
- 332:	81 e0       	ldi	r24, 0x01	; 1
- 334:	6f 30       	cpi	r22, 0x0F	; 15
- 336:	08 f0       	brcs	.+2      	; 0x33a <_ZN13LEDController19led_number_is_validEh+0x8>
- 338:	80 e0       	ldi	r24, 0x00	; 0
- 33a:	08 95       	ret
-
-0000033c <_ZN13LEDController11turn_on_ledEh>:
- 33c:	1f 93       	push	r17
- 33e:	cf 93       	push	r28
- 340:	df 93       	push	r29
- 342:	ec 01       	movw	r28, r24
- 344:	16 2f       	mov	r17, r22
- 346:	f5 df       	rcall	.-22     	; 0x332 <_ZN13LEDController19led_number_is_validEh>
- 348:	88 23       	and	r24, r24
- 34a:	21 f0       	breq	.+8      	; 0x354 <_ZN13LEDController11turn_on_ledEh+0x18>
- 34c:	c1 0f       	add	r28, r17
- 34e:	d1 1d       	adc	r29, r1
- 350:	81 e0       	ldi	r24, 0x01	; 1
- 352:	88 83       	st	Y, r24
- 354:	df 91       	pop	r29
- 356:	cf 91       	pop	r28
- 358:	1f 91       	pop	r17
- 35a:	08 95       	ret
-
-0000035c <_ZN13LEDController43update_display_to_next_charlieplexing_frameEv>:
 
 
-void LEDController::update_display_to_next_charlieplexing_frame(){	
- 35c:	cf 93       	push	r28
- 35e:	df 93       	push	r29
- 360:	ec 01       	movw	r28, r24
+void LEDController::notify_about_timeout(){	
+ 844:	cf 93       	push	r28
+ 846:	df 93       	push	r29
+ 848:	ec 01       	movw	r28, r24
 	turn_off_all_charlieplexed_leds();
- 362:	a5 de       	rcall	.-694    	; 0xae <turn_off_all_charlieplexed_leds>
-        if (led_is_turned_on[current_led_being_shown]){
- 364:	8f 85       	ldd	r24, Y+15	; 0x0f
- 366:	98 89       	ldd	r25, Y+16	; 0x10
- 368:	fe 01       	movw	r30, r28
- 36a:	e8 0f       	add	r30, r24
- 36c:	f9 1f       	adc	r31, r25
- 36e:	20 81       	ld	r18, Z
- 370:	21 11       	cpse	r18, r1
+ 84a:	cf dc       	rcall	.-1634   	; 0x1ea <turn_off_all_charlieplexed_leds>
+    if (led_is_turned_on[current_led_being_shown]){
+ 84c:	89 89       	ldd	r24, Y+17	; 0x11
+ 84e:	9a 89       	ldd	r25, Y+18	; 0x12
+ 850:	fe 01       	movw	r30, r28
+ 852:	e8 0f       	add	r30, r24
+ 854:	f9 1f       	adc	r31, r25
+ 856:	22 81       	ldd	r18, Z+2	; 0x02
+ 858:	21 11       	cpse	r18, r1
 		turn_on_charlieplexed_led(current_led_being_shown);
- 372:	ae de       	rcall	.-676    	; 0xd0 <turn_on_charlieplexed_led>
+ 85a:	d8 dc       	rcall	.-1616   	; 0x20c <turn_on_charlieplexed_led>
 	}
 	current_led_being_shown = (current_led_being_shown+1) % NUMBER_OF_CHARLIEPLEXED_LEDS;
- 374:	8f 85       	ldd	r24, Y+15	; 0x0f
- 376:	98 89       	ldd	r25, Y+16	; 0x10
- 378:	01 96       	adiw	r24, 0x01	; 1
- 37a:	6f e0       	ldi	r22, 0x0F	; 15
- 37c:	70 e0       	ldi	r23, 0x00	; 0
- 37e:	e5 d0       	rcall	.+458    	; 0x54a <__divmodhi4>
- 380:	98 8b       	std	Y+16, r25	; 0x10
- 382:	8f 87       	std	Y+15, r24	; 0x0f
+ 85c:	89 89       	ldd	r24, Y+17	; 0x11
+ 85e:	9a 89       	ldd	r25, Y+18	; 0x12
+ 860:	01 96       	adiw	r24, 0x01	; 1
+ 862:	6f e0       	ldi	r22, 0x0F	; 15
+ 864:	70 e0       	ldi	r23, 0x00	; 0
+ 866:	25 d1       	rcall	.+586    	; 0xab2 <__divmodhi4>
+ 868:	9a 8b       	std	Y+18, r25	; 0x12
+ 86a:	89 8b       	std	Y+17, r24	; 0x11
 }
- 384:	df 91       	pop	r29
- 386:	cf 91       	pop	r28
- 388:	08 95       	ret
+ 86c:	df 91       	pop	r29
+ 86e:	cf 91       	pop	r28
+ 870:	08 95       	ret
 
-0000038a <_ZN5TimerC1Ev>:
+00000872 <_ZN13LEDControllerC1Ev>:
+#include "../../../include/hardware_related/leds/LEDController.hpp"
+#include "../../../include/hardware_related/leds/charlieplexing.h"
+#include "../../../include/software_constants.h"
+
+LEDController::LEDController() : current_led_being_shown(0) {
+ 872:	22 e8       	ldi	r18, 0x82	; 130
+ 874:	30 e0       	ldi	r19, 0x00	; 0
+ 876:	fc 01       	movw	r30, r24
+ 878:	31 83       	std	Z+1, r19	; 0x01
+ 87a:	20 83       	st	Z, r18
+ 87c:	12 8a       	std	Z+18, r1	; 0x12
+ 87e:	11 8a       	std	Z+17, r1	; 0x11
+	for (int i=0; i< NUMBER_OF_CHARLIEPLEXED_LEDS; i++){
+ 880:	20 e0       	ldi	r18, 0x00	; 0
+ 882:	30 e0       	ldi	r19, 0x00	; 0
+ 884:	2f 30       	cpi	r18, 0x0F	; 15
+ 886:	31 05       	cpc	r19, r1
+ 888:	3c f4       	brge	.+14     	; 0x898 <_ZN13LEDControllerC1Ev+0x26>
+		led_is_turned_on[i] = false;
+ 88a:	fc 01       	movw	r30, r24
+ 88c:	e2 0f       	add	r30, r18
+ 88e:	f3 1f       	adc	r31, r19
+ 890:	12 82       	std	Z+2, r1	; 0x02
+#include "../../../include/hardware_related/leds/LEDController.hpp"
+#include "../../../include/hardware_related/leds/charlieplexing.h"
+#include "../../../include/software_constants.h"
+
+LEDController::LEDController() : current_led_being_shown(0) {
+	for (int i=0; i< NUMBER_OF_CHARLIEPLEXED_LEDS; i++){
+ 892:	2f 5f       	subi	r18, 0xFF	; 255
+ 894:	3f 4f       	sbci	r19, 0xFF	; 255
+ 896:	f6 cf       	rjmp	.-20     	; 0x884 <_ZN13LEDControllerC1Ev+0x12>
+ 898:	08 95       	ret
+
+0000089a <_ZN13LEDController19led_number_is_validEh>:
+}
+
+bool LEDController::led_number_is_valid(uint8_t led_number){
+  // The type of led_number (an *unsigned* int) ensures that the constraint
+  // led_number >= 0 holds, no need for an explicit check.
+  return led_number < NUMBER_OF_CHARLIEPLEXED_LEDS;
+ 89a:	81 e0       	ldi	r24, 0x01	; 1
+ 89c:	6f 30       	cpi	r22, 0x0F	; 15
+ 89e:	08 f0       	brcs	.+2      	; 0x8a2 <_ZN13LEDController19led_number_is_validEh+0x8>
+ 8a0:	80 e0       	ldi	r24, 0x00	; 0
+}
+ 8a2:	08 95       	ret
+
+000008a4 <_ZN13LEDController11turn_on_ledEh>:
+
+void LEDController::turn_on_led(uint8_t led_number){
+ 8a4:	1f 93       	push	r17
+ 8a6:	cf 93       	push	r28
+ 8a8:	df 93       	push	r29
+ 8aa:	ec 01       	movw	r28, r24
+ 8ac:	16 2f       	mov	r17, r22
+if (this->led_number_is_valid(led_number)){
+ 8ae:	f5 df       	rcall	.-22     	; 0x89a <_ZN13LEDController19led_number_is_validEh>
+ 8b0:	88 23       	and	r24, r24
+ 8b2:	21 f0       	breq	.+8      	; 0x8bc <_ZN13LEDController11turn_on_ledEh+0x18>
+	led_is_turned_on[led_number] = true;
+ 8b4:	c1 0f       	add	r28, r17
+ 8b6:	d1 1d       	adc	r29, r1
+ 8b8:	81 e0       	ldi	r24, 0x01	; 1
+ 8ba:	8a 83       	std	Y+2, r24	; 0x02
+ }
+}
+ 8bc:	df 91       	pop	r29
+ 8be:	cf 91       	pop	r28
+ 8c0:	1f 91       	pop	r17
+ 8c2:	08 95       	ret
+
+000008c4 <_ZN13LEDController12turn_off_ledEh>:
+
+void LEDController::turn_off_led(uint8_t led_number){
+ 8c4:	1f 93       	push	r17
+ 8c6:	cf 93       	push	r28
+ 8c8:	df 93       	push	r29
+ 8ca:	ec 01       	movw	r28, r24
+ 8cc:	16 2f       	mov	r17, r22
+  if (this->led_number_is_valid(led_number)){
+ 8ce:	e5 df       	rcall	.-54     	; 0x89a <_ZN13LEDController19led_number_is_validEh>
+ 8d0:	88 23       	and	r24, r24
+ 8d2:	19 f0       	breq	.+6      	; 0x8da <_ZN13LEDController12turn_off_ledEh+0x16>
+	led_is_turned_on[led_number] = false;
+ 8d4:	c1 0f       	add	r28, r17
+ 8d6:	d1 1d       	adc	r29, r1
+ 8d8:	1a 82       	std	Y+2, r1	; 0x02
+  }
+}
+ 8da:	df 91       	pop	r29
+ 8dc:	cf 91       	pop	r28
+ 8de:	1f 91       	pop	r17
+ 8e0:	08 95       	ret
+
+000008e2 <_ZN13LEDController36start_continously_refreshing_displayER5Timer>:
+	}
+	current_led_being_shown = (current_led_being_shown+1) % NUMBER_OF_CHARLIEPLEXED_LEDS;
+}
+
+
+void LEDController::start_continously_refreshing_display(Timer& timer){
+ 8e2:	9c 01       	movw	r18, r24
+ 8e4:	cb 01       	movw	r24, r22
+	timer.subscribe_to_periodic_callbacks(*this, LEDS_REFRESH_RATE_MS);
+ 8e6:	48 ee       	ldi	r20, 0xE8	; 232
+ 8e8:	53 e0       	ldi	r21, 0x03	; 3
+ 8ea:	b9 01       	movw	r22, r18
+ 8ec:	91 d0       	rcall	.+290    	; 0xa10 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>
+ 8ee:	08 95       	ret
+
+000008f0 <_ZN5TimerC1Ev>:
 			this->timer_subscriptions[i-1] = this->timer_subscriptions[i];	
 		};
 		this->timer_subscriptions[number_of_timer_subscriptions-1] = TimerSubscription();
 		this->number_of_timer_subscriptions--;
 	};
 };
- 38a:	fc 01       	movw	r30, r24
- 38c:	11 82       	std	Z+1, r1	; 0x01
- 38e:	10 82       	st	Z, r1
- 390:	12 82       	std	Z+2, r1	; 0x02
- 392:	33 96       	adiw	r30, 0x03	; 3
- 394:	89 e0       	ldi	r24, 0x09	; 9
- 396:	90 e0       	ldi	r25, 0x00	; 0
- 398:	8f 3f       	cpi	r24, 0xFF	; 255
- 39a:	2f ef       	ldi	r18, 0xFF	; 255
- 39c:	92 07       	cpc	r25, r18
- 39e:	49 f0       	breq	.+18     	; 0x3b2 <_ZN5TimerC1Ev+0x28>
- 3a0:	11 82       	std	Z+1, r1	; 0x01
- 3a2:	10 82       	st	Z, r1
- 3a4:	13 82       	std	Z+3, r1	; 0x03
- 3a6:	12 82       	std	Z+2, r1	; 0x02
- 3a8:	15 82       	std	Z+5, r1	; 0x05
- 3aa:	14 82       	std	Z+4, r1	; 0x04
- 3ac:	36 96       	adiw	r30, 0x06	; 6
- 3ae:	01 97       	sbiw	r24, 0x01	; 1
- 3b0:	f3 cf       	rjmp	.-26     	; 0x398 <_ZN5TimerC1Ev+0xe>
- 3b2:	08 95       	ret
+ 8f0:	fc 01       	movw	r30, r24
+ 8f2:	11 82       	std	Z+1, r1	; 0x01
+ 8f4:	10 82       	st	Z, r1
+ 8f6:	12 82       	std	Z+2, r1	; 0x02
+ 8f8:	33 96       	adiw	r30, 0x03	; 3
+ 8fa:	89 e0       	ldi	r24, 0x09	; 9
+ 8fc:	90 e0       	ldi	r25, 0x00	; 0
+ 8fe:	8f 3f       	cpi	r24, 0xFF	; 255
+ 900:	2f ef       	ldi	r18, 0xFF	; 255
+ 902:	92 07       	cpc	r25, r18
+ 904:	49 f0       	breq	.+18     	; 0x918 <_ZN5TimerC1Ev+0x28>
+ 906:	11 82       	std	Z+1, r1	; 0x01
+ 908:	10 82       	st	Z, r1
+ 90a:	13 82       	std	Z+3, r1	; 0x03
+ 90c:	12 82       	std	Z+2, r1	; 0x02
+ 90e:	15 82       	std	Z+5, r1	; 0x05
+ 910:	14 82       	std	Z+4, r1	; 0x04
+ 912:	36 96       	adiw	r30, 0x06	; 6
+ 914:	01 97       	sbiw	r24, 0x01	; 1
+ 916:	f3 cf       	rjmp	.-26     	; 0x8fe <_ZN5TimerC1Ev+0xe>
+ 918:	08 95       	ret
 
-000003b4 <_ZN5Timer4tickEv>:
- 3b4:	21 e0       	ldi	r18, 0x01	; 1
- 3b6:	fc 01       	movw	r30, r24
- 3b8:	22 83       	std	Z+2, r18	; 0x02
- 3ba:	08 95       	ret
+0000091a <_ZN5Timer4tickEv>:
+ 91a:	21 e0       	ldi	r18, 0x01	; 1
+ 91c:	fc 01       	movw	r30, r24
+ 91e:	22 83       	std	Z+2, r18	; 0x02
+ 920:	08 95       	ret
 
-000003bc <_ZN5Timer17handle_new_eventsEv>:
- 3bc:	ef 92       	push	r14
- 3be:	ff 92       	push	r15
- 3c0:	0f 93       	push	r16
- 3c2:	1f 93       	push	r17
- 3c4:	cf 93       	push	r28
- 3c6:	df 93       	push	r29
- 3c8:	dc 01       	movw	r26, r24
- 3ca:	12 96       	adiw	r26, 0x02	; 2
- 3cc:	2c 91       	ld	r18, X
- 3ce:	22 23       	and	r18, r18
- 3d0:	09 f4       	brne	.+2      	; 0x3d4 <_ZN5Timer17handle_new_eventsEv+0x18>
- 3d2:	44 c0       	rjmp	.+136    	; 0x45c <__LOCK_REGION_LENGTH__+0x5c>
- 3d4:	8c 01       	movw	r16, r24
- 3d6:	fc 01       	movw	r30, r24
- 3d8:	12 82       	std	Z+2, r1	; 0x02
- 3da:	c0 e0       	ldi	r28, 0x00	; 0
- 3dc:	d0 e0       	ldi	r29, 0x00	; 0
- 3de:	d8 01       	movw	r26, r16
- 3e0:	8d 91       	ld	r24, X+
- 3e2:	9c 91       	ld	r25, X
- 3e4:	c8 17       	cp	r28, r24
- 3e6:	d9 07       	cpc	r29, r25
- 3e8:	cc f5       	brge	.+114    	; 0x45c <__LOCK_REGION_LENGTH__+0x5c>
- 3ea:	fe 01       	movw	r30, r28
- 3ec:	ee 0f       	add	r30, r30
- 3ee:	ff 1f       	adc	r31, r31
- 3f0:	ec 0f       	add	r30, r28
- 3f2:	fd 1f       	adc	r31, r29
- 3f4:	ee 0f       	add	r30, r30
- 3f6:	ff 1f       	adc	r31, r31
- 3f8:	e0 0f       	add	r30, r16
- 3fa:	f1 1f       	adc	r31, r17
- 3fc:	85 81       	ldd	r24, Z+5	; 0x05
- 3fe:	96 81       	ldd	r25, Z+6	; 0x06
- 400:	89 2b       	or	r24, r25
- 402:	71 f0       	breq	.+28     	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
- 404:	fe 01       	movw	r30, r28
- 406:	ee 0f       	add	r30, r30
- 408:	ff 1f       	adc	r31, r31
- 40a:	ec 0f       	add	r30, r28
- 40c:	fd 1f       	adc	r31, r29
- 40e:	ee 0f       	add	r30, r30
- 410:	ff 1f       	adc	r31, r31
- 412:	e0 0f       	add	r30, r16
- 414:	f1 1f       	adc	r31, r17
- 416:	87 81       	ldd	r24, Z+7	; 0x07
- 418:	90 85       	ldd	r25, Z+8	; 0x08
- 41a:	01 97       	sbiw	r24, 0x01	; 1
- 41c:	90 87       	std	Z+8, r25	; 0x08
- 41e:	87 83       	std	Z+7, r24	; 0x07
- 420:	fe 01       	movw	r30, r28
- 422:	ee 0f       	add	r30, r30
- 424:	ff 1f       	adc	r31, r31
- 426:	ec 0f       	add	r30, r28
- 428:	fd 1f       	adc	r31, r29
- 42a:	ee 0f       	add	r30, r30
- 42c:	ff 1f       	adc	r31, r31
- 42e:	e0 0f       	add	r30, r16
- 430:	f1 1f       	adc	r31, r17
- 432:	87 81       	ldd	r24, Z+7	; 0x07
- 434:	90 85       	ldd	r25, Z+8	; 0x08
- 436:	89 2b       	or	r24, r25
- 438:	79 f4       	brne	.+30     	; 0x458 <__LOCK_REGION_LENGTH__+0x58>
- 43a:	7f 01       	movw	r14, r30
- 43c:	83 81       	ldd	r24, Z+3	; 0x03
- 43e:	94 81       	ldd	r25, Z+4	; 0x04
- 440:	dc 01       	movw	r26, r24
- 442:	ed 91       	ld	r30, X+
- 444:	fc 91       	ld	r31, X
- 446:	01 90       	ld	r0, Z+
- 448:	f0 81       	ld	r31, Z
- 44a:	e0 2d       	mov	r30, r0
- 44c:	09 95       	icall
- 44e:	f7 01       	movw	r30, r14
- 450:	85 81       	ldd	r24, Z+5	; 0x05
- 452:	96 81       	ldd	r25, Z+6	; 0x06
- 454:	90 87       	std	Z+8, r25	; 0x08
- 456:	87 83       	std	Z+7, r24	; 0x07
- 458:	21 96       	adiw	r28, 0x01	; 1
- 45a:	c1 cf       	rjmp	.-126    	; 0x3de <_ZN5Timer17handle_new_eventsEv+0x22>
- 45c:	df 91       	pop	r29
- 45e:	cf 91       	pop	r28
- 460:	1f 91       	pop	r17
- 462:	0f 91       	pop	r16
- 464:	ff 90       	pop	r15
- 466:	ef 90       	pop	r14
- 468:	08 95       	ret
+00000922 <_ZN5Timer17handle_new_eventsEv>:
+ 922:	ef 92       	push	r14
+ 924:	ff 92       	push	r15
+ 926:	0f 93       	push	r16
+ 928:	1f 93       	push	r17
+ 92a:	cf 93       	push	r28
+ 92c:	df 93       	push	r29
+ 92e:	dc 01       	movw	r26, r24
+ 930:	12 96       	adiw	r26, 0x02	; 2
+ 932:	2c 91       	ld	r18, X
+ 934:	22 23       	and	r18, r18
+ 936:	09 f4       	brne	.+2      	; 0x93a <_ZN5Timer17handle_new_eventsEv+0x18>
+ 938:	44 c0       	rjmp	.+136    	; 0x9c2 <_ZN5Timer17handle_new_eventsEv+0xa0>
+ 93a:	8c 01       	movw	r16, r24
+ 93c:	fc 01       	movw	r30, r24
+ 93e:	12 82       	std	Z+2, r1	; 0x02
+ 940:	c0 e0       	ldi	r28, 0x00	; 0
+ 942:	d0 e0       	ldi	r29, 0x00	; 0
+ 944:	d8 01       	movw	r26, r16
+ 946:	8d 91       	ld	r24, X+
+ 948:	9c 91       	ld	r25, X
+ 94a:	c8 17       	cp	r28, r24
+ 94c:	d9 07       	cpc	r29, r25
+ 94e:	cc f5       	brge	.+114    	; 0x9c2 <_ZN5Timer17handle_new_eventsEv+0xa0>
+ 950:	fe 01       	movw	r30, r28
+ 952:	ee 0f       	add	r30, r30
+ 954:	ff 1f       	adc	r31, r31
+ 956:	ec 0f       	add	r30, r28
+ 958:	fd 1f       	adc	r31, r29
+ 95a:	ee 0f       	add	r30, r30
+ 95c:	ff 1f       	adc	r31, r31
+ 95e:	e0 0f       	add	r30, r16
+ 960:	f1 1f       	adc	r31, r17
+ 962:	85 81       	ldd	r24, Z+5	; 0x05
+ 964:	96 81       	ldd	r25, Z+6	; 0x06
+ 966:	89 2b       	or	r24, r25
+ 968:	71 f0       	breq	.+28     	; 0x986 <_ZN5Timer17handle_new_eventsEv+0x64>
+ 96a:	fe 01       	movw	r30, r28
+ 96c:	ee 0f       	add	r30, r30
+ 96e:	ff 1f       	adc	r31, r31
+ 970:	ec 0f       	add	r30, r28
+ 972:	fd 1f       	adc	r31, r29
+ 974:	ee 0f       	add	r30, r30
+ 976:	ff 1f       	adc	r31, r31
+ 978:	e0 0f       	add	r30, r16
+ 97a:	f1 1f       	adc	r31, r17
+ 97c:	87 81       	ldd	r24, Z+7	; 0x07
+ 97e:	90 85       	ldd	r25, Z+8	; 0x08
+ 980:	01 97       	sbiw	r24, 0x01	; 1
+ 982:	90 87       	std	Z+8, r25	; 0x08
+ 984:	87 83       	std	Z+7, r24	; 0x07
+ 986:	fe 01       	movw	r30, r28
+ 988:	ee 0f       	add	r30, r30
+ 98a:	ff 1f       	adc	r31, r31
+ 98c:	ec 0f       	add	r30, r28
+ 98e:	fd 1f       	adc	r31, r29
+ 990:	ee 0f       	add	r30, r30
+ 992:	ff 1f       	adc	r31, r31
+ 994:	e0 0f       	add	r30, r16
+ 996:	f1 1f       	adc	r31, r17
+ 998:	87 81       	ldd	r24, Z+7	; 0x07
+ 99a:	90 85       	ldd	r25, Z+8	; 0x08
+ 99c:	89 2b       	or	r24, r25
+ 99e:	79 f4       	brne	.+30     	; 0x9be <_ZN5Timer17handle_new_eventsEv+0x9c>
+ 9a0:	7f 01       	movw	r14, r30
+ 9a2:	83 81       	ldd	r24, Z+3	; 0x03
+ 9a4:	94 81       	ldd	r25, Z+4	; 0x04
+ 9a6:	dc 01       	movw	r26, r24
+ 9a8:	ed 91       	ld	r30, X+
+ 9aa:	fc 91       	ld	r31, X
+ 9ac:	01 90       	ld	r0, Z+
+ 9ae:	f0 81       	ld	r31, Z
+ 9b0:	e0 2d       	mov	r30, r0
+ 9b2:	09 95       	icall
+ 9b4:	f7 01       	movw	r30, r14
+ 9b6:	85 81       	ldd	r24, Z+5	; 0x05
+ 9b8:	96 81       	ldd	r25, Z+6	; 0x06
+ 9ba:	90 87       	std	Z+8, r25	; 0x08
+ 9bc:	87 83       	std	Z+7, r24	; 0x07
+ 9be:	21 96       	adiw	r28, 0x01	; 1
+ 9c0:	c1 cf       	rjmp	.-126    	; 0x944 <_ZN5Timer17handle_new_eventsEv+0x22>
+ 9c2:	df 91       	pop	r29
+ 9c4:	cf 91       	pop	r28
+ 9c6:	1f 91       	pop	r17
+ 9c8:	0f 91       	pop	r16
+ 9ca:	ff 90       	pop	r15
+ 9cc:	ef 90       	pop	r14
+ 9ce:	08 95       	ret
 
-0000046a <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable>:
- 46a:	dc 01       	movw	r26, r24
- 46c:	20 e0       	ldi	r18, 0x00	; 0
- 46e:	30 e0       	ldi	r19, 0x00	; 0
- 470:	8d 91       	ld	r24, X+
- 472:	9c 91       	ld	r25, X
- 474:	11 97       	sbiw	r26, 0x01	; 1
- 476:	28 17       	cp	r18, r24
- 478:	39 07       	cpc	r19, r25
- 47a:	8c f4       	brge	.+34     	; 0x49e <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x34>
- 47c:	f9 01       	movw	r30, r18
- 47e:	ee 0f       	add	r30, r30
- 480:	ff 1f       	adc	r31, r31
- 482:	e2 0f       	add	r30, r18
- 484:	f3 1f       	adc	r31, r19
- 486:	ee 0f       	add	r30, r30
- 488:	ff 1f       	adc	r31, r31
- 48a:	ea 0f       	add	r30, r26
- 48c:	fb 1f       	adc	r31, r27
- 48e:	83 81       	ldd	r24, Z+3	; 0x03
- 490:	94 81       	ldd	r25, Z+4	; 0x04
- 492:	86 17       	cp	r24, r22
- 494:	97 07       	cpc	r25, r23
- 496:	31 f0       	breq	.+12     	; 0x4a4 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x3a>
- 498:	2f 5f       	subi	r18, 0xFF	; 255
- 49a:	3f 4f       	sbci	r19, 0xFF	; 255
- 49c:	e9 cf       	rjmp	.-46     	; 0x470 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x6>
- 49e:	8f ef       	ldi	r24, 0xFF	; 255
- 4a0:	9f ef       	ldi	r25, 0xFF	; 255
- 4a2:	08 95       	ret
- 4a4:	82 2f       	mov	r24, r18
- 4a6:	93 2f       	mov	r25, r19
- 4a8:	08 95       	ret
+000009d0 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable>:
+ 9d0:	dc 01       	movw	r26, r24
+ 9d2:	20 e0       	ldi	r18, 0x00	; 0
+ 9d4:	30 e0       	ldi	r19, 0x00	; 0
+ 9d6:	8d 91       	ld	r24, X+
+ 9d8:	9c 91       	ld	r25, X
+ 9da:	11 97       	sbiw	r26, 0x01	; 1
+ 9dc:	28 17       	cp	r18, r24
+ 9de:	39 07       	cpc	r19, r25
+ 9e0:	8c f4       	brge	.+34     	; 0xa04 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x34>
+ 9e2:	f9 01       	movw	r30, r18
+ 9e4:	ee 0f       	add	r30, r30
+ 9e6:	ff 1f       	adc	r31, r31
+ 9e8:	e2 0f       	add	r30, r18
+ 9ea:	f3 1f       	adc	r31, r19
+ 9ec:	ee 0f       	add	r30, r30
+ 9ee:	ff 1f       	adc	r31, r31
+ 9f0:	ea 0f       	add	r30, r26
+ 9f2:	fb 1f       	adc	r31, r27
+ 9f4:	83 81       	ldd	r24, Z+3	; 0x03
+ 9f6:	94 81       	ldd	r25, Z+4	; 0x04
+ 9f8:	86 17       	cp	r24, r22
+ 9fa:	97 07       	cpc	r25, r23
+ 9fc:	31 f0       	breq	.+12     	; 0xa0a <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x3a>
+ 9fe:	2f 5f       	subi	r18, 0xFF	; 255
+ a00:	3f 4f       	sbci	r19, 0xFF	; 255
+ a02:	e9 cf       	rjmp	.-46     	; 0x9d6 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable+0x6>
+ a04:	8f ef       	ldi	r24, 0xFF	; 255
+ a06:	9f ef       	ldi	r25, 0xFF	; 255
+ a08:	08 95       	ret
+ a0a:	82 2f       	mov	r24, r18
+ a0c:	93 2f       	mov	r25, r19
+ a0e:	08 95       	ret
 
-000004aa <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>:
- 4aa:	af 92       	push	r10
- 4ac:	bf 92       	push	r11
- 4ae:	cf 92       	push	r12
- 4b0:	df 92       	push	r13
- 4b2:	ef 92       	push	r14
- 4b4:	ff 92       	push	r15
- 4b6:	0f 93       	push	r16
- 4b8:	1f 93       	push	r17
- 4ba:	cf 93       	push	r28
- 4bc:	df 93       	push	r29
- 4be:	00 d0       	rcall	.+0      	; 0x4c0 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x16>
- 4c0:	00 d0       	rcall	.+0      	; 0x4c2 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x18>
- 4c2:	00 d0       	rcall	.+0      	; 0x4c4 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x1a>
- 4c4:	cd b7       	in	r28, 0x3d	; 61
- 4c6:	de b7       	in	r29, 0x3e	; 62
- 4c8:	fc 01       	movw	r30, r24
- 4ca:	e0 80       	ld	r14, Z
- 4cc:	f1 80       	ldd	r15, Z+1	; 0x01
- 4ce:	fa e0       	ldi	r31, 0x0A	; 10
- 4d0:	ef 16       	cp	r14, r31
- 4d2:	f1 04       	cpc	r15, r1
- 4d4:	1c f5       	brge	.+70     	; 0x51c <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x72>
- 4d6:	6a 01       	movw	r12, r20
- 4d8:	5b 01       	movw	r10, r22
- 4da:	8c 01       	movw	r16, r24
- 4dc:	c6 df       	rcall	.-116    	; 0x46a <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable>
- 4de:	01 96       	adiw	r24, 0x01	; 1
- 4e0:	e9 f4       	brne	.+58     	; 0x51c <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x72>
- 4e2:	ba 82       	std	Y+2, r11	; 0x02
- 4e4:	a9 82       	std	Y+1, r10	; 0x01
- 4e6:	dc 82       	std	Y+4, r13	; 0x04
- 4e8:	cb 82       	std	Y+3, r12	; 0x03
- 4ea:	de 82       	std	Y+6, r13	; 0x06
- 4ec:	cd 82       	std	Y+5, r12	; 0x05
- 4ee:	d7 01       	movw	r26, r14
- 4f0:	aa 0f       	add	r26, r26
- 4f2:	bb 1f       	adc	r27, r27
- 4f4:	ae 0d       	add	r26, r14
- 4f6:	bf 1d       	adc	r27, r15
- 4f8:	aa 0f       	add	r26, r26
- 4fa:	bb 1f       	adc	r27, r27
- 4fc:	a0 0f       	add	r26, r16
- 4fe:	b1 1f       	adc	r27, r17
- 500:	13 96       	adiw	r26, 0x03	; 3
- 502:	86 e0       	ldi	r24, 0x06	; 6
- 504:	fe 01       	movw	r30, r28
- 506:	31 96       	adiw	r30, 0x01	; 1
- 508:	01 90       	ld	r0, Z+
- 50a:	0d 92       	st	X+, r0
- 50c:	8a 95       	dec	r24
- 50e:	e1 f7       	brne	.-8      	; 0x508 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x5e>
- 510:	97 01       	movw	r18, r14
- 512:	2f 5f       	subi	r18, 0xFF	; 255
- 514:	3f 4f       	sbci	r19, 0xFF	; 255
- 516:	f8 01       	movw	r30, r16
- 518:	31 83       	std	Z+1, r19	; 0x01
- 51a:	20 83       	st	Z, r18
- 51c:	26 96       	adiw	r28, 0x06	; 6
- 51e:	0f b6       	in	r0, 0x3f	; 63
- 520:	f8 94       	cli
- 522:	de bf       	out	0x3e, r29	; 62
- 524:	0f be       	out	0x3f, r0	; 63
- 526:	cd bf       	out	0x3d, r28	; 61
- 528:	df 91       	pop	r29
- 52a:	cf 91       	pop	r28
- 52c:	1f 91       	pop	r17
- 52e:	0f 91       	pop	r16
- 530:	ff 90       	pop	r15
- 532:	ef 90       	pop	r14
- 534:	df 90       	pop	r13
- 536:	cf 90       	pop	r12
- 538:	bf 90       	pop	r11
- 53a:	af 90       	pop	r10
- 53c:	08 95       	ret
+00000a10 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej>:
+ a10:	af 92       	push	r10
+ a12:	bf 92       	push	r11
+ a14:	cf 92       	push	r12
+ a16:	df 92       	push	r13
+ a18:	ef 92       	push	r14
+ a1a:	ff 92       	push	r15
+ a1c:	0f 93       	push	r16
+ a1e:	1f 93       	push	r17
+ a20:	cf 93       	push	r28
+ a22:	df 93       	push	r29
+ a24:	00 d0       	rcall	.+0      	; 0xa26 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x16>
+ a26:	00 d0       	rcall	.+0      	; 0xa28 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x18>
+ a28:	00 d0       	rcall	.+0      	; 0xa2a <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x1a>
+ a2a:	cd b7       	in	r28, 0x3d	; 61
+ a2c:	de b7       	in	r29, 0x3e	; 62
+ a2e:	fc 01       	movw	r30, r24
+ a30:	e0 80       	ld	r14, Z
+ a32:	f1 80       	ldd	r15, Z+1	; 0x01
+ a34:	fa e0       	ldi	r31, 0x0A	; 10
+ a36:	ef 16       	cp	r14, r31
+ a38:	f1 04       	cpc	r15, r1
+ a3a:	1c f5       	brge	.+70     	; 0xa82 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x72>
+ a3c:	6a 01       	movw	r12, r20
+ a3e:	5b 01       	movw	r10, r22
+ a40:	8c 01       	movw	r16, r24
+ a42:	c6 df       	rcall	.-116    	; 0x9d0 <_ZN5Timer27find_subscription_index_forERK15TimerNotifiable>
+ a44:	01 96       	adiw	r24, 0x01	; 1
+ a46:	e9 f4       	brne	.+58     	; 0xa82 <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x72>
+ a48:	ba 82       	std	Y+2, r11	; 0x02
+ a4a:	a9 82       	std	Y+1, r10	; 0x01
+ a4c:	dc 82       	std	Y+4, r13	; 0x04
+ a4e:	cb 82       	std	Y+3, r12	; 0x03
+ a50:	de 82       	std	Y+6, r13	; 0x06
+ a52:	cd 82       	std	Y+5, r12	; 0x05
+ a54:	d7 01       	movw	r26, r14
+ a56:	aa 0f       	add	r26, r26
+ a58:	bb 1f       	adc	r27, r27
+ a5a:	ae 0d       	add	r26, r14
+ a5c:	bf 1d       	adc	r27, r15
+ a5e:	aa 0f       	add	r26, r26
+ a60:	bb 1f       	adc	r27, r27
+ a62:	a0 0f       	add	r26, r16
+ a64:	b1 1f       	adc	r27, r17
+ a66:	13 96       	adiw	r26, 0x03	; 3
+ a68:	86 e0       	ldi	r24, 0x06	; 6
+ a6a:	fe 01       	movw	r30, r28
+ a6c:	31 96       	adiw	r30, 0x01	; 1
+ a6e:	01 90       	ld	r0, Z+
+ a70:	0d 92       	st	X+, r0
+ a72:	8a 95       	dec	r24
+ a74:	e1 f7       	brne	.-8      	; 0xa6e <_ZN5Timer31subscribe_to_periodic_callbacksER15TimerNotifiablej+0x5e>
+ a76:	97 01       	movw	r18, r14
+ a78:	2f 5f       	subi	r18, 0xFF	; 255
+ a7a:	3f 4f       	sbci	r19, 0xFF	; 255
+ a7c:	f8 01       	movw	r30, r16
+ a7e:	31 83       	std	Z+1, r19	; 0x01
+ a80:	20 83       	st	Z, r18
+ a82:	26 96       	adiw	r28, 0x06	; 6
+ a84:	0f b6       	in	r0, 0x3f	; 63
+ a86:	f8 94       	cli
+ a88:	de bf       	out	0x3e, r29	; 62
+ a8a:	0f be       	out	0x3f, r0	; 63
+ a8c:	cd bf       	out	0x3d, r28	; 61
+ a8e:	df 91       	pop	r29
+ a90:	cf 91       	pop	r28
+ a92:	1f 91       	pop	r17
+ a94:	0f 91       	pop	r16
+ a96:	ff 90       	pop	r15
+ a98:	ef 90       	pop	r14
+ a9a:	df 90       	pop	r13
+ a9c:	cf 90       	pop	r12
+ a9e:	bf 90       	pop	r11
+ aa0:	af 90       	pop	r10
+ aa2:	08 95       	ret
 
-0000053e <_ZN5Timer19initialize_hardwareEv>:
+00000aa4 <_ZN5Timer19initialize_hardwareEv>:
 
 
 void Timer::initialize_hardware(){
 	set_up_timer_in_ctc_mode(1, TICKS_PER_MS, TIMER_PRESCALER_VALUE, 1);
- 53e:	21 e0       	ldi	r18, 0x01	; 1
- 540:	43 e0       	ldi	r20, 0x03	; 3
- 542:	61 e0       	ldi	r22, 0x01	; 1
- 544:	81 e0       	ldi	r24, 0x01	; 1
- 546:	0f de       	rcall	.-994    	; 0x166 <set_up_timer_in_ctc_mode>
- 548:	08 95       	ret
+ aa4:	21 e0       	ldi	r18, 0x01	; 1
+ aa6:	43 e0       	ldi	r20, 0x03	; 3
+ aa8:	6c e7       	ldi	r22, 0x7C	; 124
+ aaa:	81 e0       	ldi	r24, 0x01	; 1
+ aac:	fa db       	rcall	.-2060   	; 0x2a2 <set_up_timer_in_ctc_mode>
+	sei();
+ aae:	78 94       	sei
+ ab0:	08 95       	ret
 
-0000054a <__divmodhi4>:
- 54a:	97 fb       	bst	r25, 7
- 54c:	07 2e       	mov	r0, r23
- 54e:	16 f4       	brtc	.+4      	; 0x554 <__divmodhi4+0xa>
- 550:	00 94       	com	r0
- 552:	06 d0       	rcall	.+12     	; 0x560 <__divmodhi4_neg1>
- 554:	77 fd       	sbrc	r23, 7
- 556:	08 d0       	rcall	.+16     	; 0x568 <__divmodhi4_neg2>
- 558:	0b d0       	rcall	.+22     	; 0x570 <__udivmodhi4>
- 55a:	07 fc       	sbrc	r0, 7
- 55c:	05 d0       	rcall	.+10     	; 0x568 <__divmodhi4_neg2>
- 55e:	3e f4       	brtc	.+14     	; 0x56e <__divmodhi4_exit>
+00000ab2 <__divmodhi4>:
+ ab2:	97 fb       	bst	r25, 7
+ ab4:	07 2e       	mov	r0, r23
+ ab6:	16 f4       	brtc	.+4      	; 0xabc <__divmodhi4+0xa>
+ ab8:	00 94       	com	r0
+ aba:	06 d0       	rcall	.+12     	; 0xac8 <__divmodhi4_neg1>
+ abc:	77 fd       	sbrc	r23, 7
+ abe:	08 d0       	rcall	.+16     	; 0xad0 <__divmodhi4_neg2>
+ ac0:	0b d0       	rcall	.+22     	; 0xad8 <__udivmodhi4>
+ ac2:	07 fc       	sbrc	r0, 7
+ ac4:	05 d0       	rcall	.+10     	; 0xad0 <__divmodhi4_neg2>
+ ac6:	3e f4       	brtc	.+14     	; 0xad6 <__divmodhi4_exit>
 
-00000560 <__divmodhi4_neg1>:
- 560:	90 95       	com	r25
- 562:	81 95       	neg	r24
- 564:	9f 4f       	sbci	r25, 0xFF	; 255
- 566:	08 95       	ret
+00000ac8 <__divmodhi4_neg1>:
+ ac8:	90 95       	com	r25
+ aca:	81 95       	neg	r24
+ acc:	9f 4f       	sbci	r25, 0xFF	; 255
+ ace:	08 95       	ret
 
-00000568 <__divmodhi4_neg2>:
- 568:	70 95       	com	r23
- 56a:	61 95       	neg	r22
- 56c:	7f 4f       	sbci	r23, 0xFF	; 255
+00000ad0 <__divmodhi4_neg2>:
+ ad0:	70 95       	com	r23
+ ad2:	61 95       	neg	r22
+ ad4:	7f 4f       	sbci	r23, 0xFF	; 255
 
-0000056e <__divmodhi4_exit>:
- 56e:	08 95       	ret
+00000ad6 <__divmodhi4_exit>:
+ ad6:	08 95       	ret
 
-00000570 <__udivmodhi4>:
- 570:	aa 1b       	sub	r26, r26
- 572:	bb 1b       	sub	r27, r27
- 574:	51 e1       	ldi	r21, 0x11	; 17
- 576:	07 c0       	rjmp	.+14     	; 0x586 <__udivmodhi4_ep>
+00000ad8 <__udivmodhi4>:
+ ad8:	aa 1b       	sub	r26, r26
+ ada:	bb 1b       	sub	r27, r27
+ adc:	51 e1       	ldi	r21, 0x11	; 17
+ ade:	07 c0       	rjmp	.+14     	; 0xaee <__udivmodhi4_ep>
 
-00000578 <__udivmodhi4_loop>:
- 578:	aa 1f       	adc	r26, r26
- 57a:	bb 1f       	adc	r27, r27
- 57c:	a6 17       	cp	r26, r22
- 57e:	b7 07       	cpc	r27, r23
- 580:	10 f0       	brcs	.+4      	; 0x586 <__udivmodhi4_ep>
- 582:	a6 1b       	sub	r26, r22
- 584:	b7 0b       	sbc	r27, r23
+00000ae0 <__udivmodhi4_loop>:
+ ae0:	aa 1f       	adc	r26, r26
+ ae2:	bb 1f       	adc	r27, r27
+ ae4:	a6 17       	cp	r26, r22
+ ae6:	b7 07       	cpc	r27, r23
+ ae8:	10 f0       	brcs	.+4      	; 0xaee <__udivmodhi4_ep>
+ aea:	a6 1b       	sub	r26, r22
+ aec:	b7 0b       	sbc	r27, r23
 
-00000586 <__udivmodhi4_ep>:
- 586:	88 1f       	adc	r24, r24
- 588:	99 1f       	adc	r25, r25
- 58a:	5a 95       	dec	r21
- 58c:	a9 f7       	brne	.-22     	; 0x578 <__udivmodhi4_loop>
- 58e:	80 95       	com	r24
- 590:	90 95       	com	r25
- 592:	bc 01       	movw	r22, r24
- 594:	cd 01       	movw	r24, r26
- 596:	08 95       	ret
+00000aee <__udivmodhi4_ep>:
+ aee:	88 1f       	adc	r24, r24
+ af0:	99 1f       	adc	r25, r25
+ af2:	5a 95       	dec	r21
+ af4:	a9 f7       	brne	.-22     	; 0xae0 <__udivmodhi4_loop>
+ af6:	80 95       	com	r24
+ af8:	90 95       	com	r25
+ afa:	bc 01       	movw	r22, r24
+ afc:	cd 01       	movw	r24, r26
+ afe:	08 95       	ret
 
-00000598 <__tablejump2__>:
- 598:	ee 0f       	add	r30, r30
- 59a:	ff 1f       	adc	r31, r31
- 59c:	05 90       	lpm	r0, Z+
- 59e:	f4 91       	lpm	r31, Z
- 5a0:	e0 2d       	mov	r30, r0
- 5a2:	09 94       	ijmp
+00000b00 <__tablejump2__>:
+ b00:	ee 0f       	add	r30, r30
+ b02:	ff 1f       	adc	r31, r31
+ b04:	05 90       	lpm	r0, Z+
+ b06:	f4 91       	lpm	r31, Z
+ b08:	e0 2d       	mov	r30, r0
+ b0a:	09 94       	ijmp
 
-000005a4 <_exit>:
- 5a4:	f8 94       	cli
+00000b0c <_exit>:
+ b0c:	f8 94       	cli
 
-000005a6 <__stop_program>:
- 5a6:	ff cf       	rjmp	.-2      	; 0x5a6 <__stop_program>
+00000b0e <__stop_program>:
+ b0e:	ff cf       	rjmp	.-2      	; 0xb0e <__stop_program>

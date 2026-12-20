@@ -5,7 +5,7 @@
 // contained in ScreenSwitcher.hpp.
 // Analogous to the "State" *interface* in the GoF "State" *design pattern*:
 // https://refactoring.guru/design-patterns/state
-class Screen {
+struct Screen {
 	public:
 		virtual void on_transition_to() = 0;
 		virtual void on_transition_from() = 0;

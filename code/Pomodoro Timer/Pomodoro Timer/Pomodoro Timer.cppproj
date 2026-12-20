@@ -176,6 +176,15 @@
     <Compile Include="include\hardware_related\adc\adc_utilities.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="include\hardware_related\buttons\ButtonEventNotifier\ButtonEventHandler.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\hardware_related\buttons\ButtonEventNotifier\ButtonEventNotifier.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\hardware_related\buttons\ButtonEventNotifier\ButtonEventTypes.hpp">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="include\hardware_related\buttons\ButtonReader.hpp">
       <SubType>compile</SubType>
     </Compile>
@@ -230,6 +239,12 @@
     <Compile Include="src\hardware_related\adc\adc_utilities.S">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="src\hardware_related\buttons\ButtonEventNotifier\ButtonEventNotifier.cpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="src\hardware_related\buttons\ButtonReader.cpp">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="src\hardware_related\buttons\button_multiplexing.S">
       <SubType>compile</SubType>
     </Compile>
@@ -263,6 +278,7 @@
     <Folder Include="include\application_related\screens" />
     <Folder Include="include\hardware_related" />
     <Folder Include="include\hardware_related\buttons" />
+    <Folder Include="include\hardware_related\buttons\ButtonEventNotifier" />
     <Folder Include="include\hardware_related\leds" />
     <Folder Include="include\hardware_related\adc" />
     <Folder Include="include\hardware_related\eeprom" />
@@ -273,6 +289,7 @@
     <Folder Include="src\application_related\screens" />
     <Folder Include="src\hardware_related" />
     <Folder Include="src\hardware_related\buttons" />
+    <Folder Include="src\hardware_related\buttons\ButtonEventNotifier" />
     <Folder Include="src\hardware_related\leds" />
     <Folder Include="src\hardware_related\adc" />
     <Folder Include="src\hardware_related\eeprom" />

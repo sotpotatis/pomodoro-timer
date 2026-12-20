@@ -37,6 +37,7 @@ SUBDIRS :=  \
 ../include/application_related/screens \
 ../include/hardware_related \
 ../include/hardware_related/buttons \
+../include/hardware_related/buttons/ButtonEventNotifier \
 ../include/hardware_related/leds \
 ../include/hardware_related/adc \
 ../include/hardware_related/eeprom \
@@ -47,6 +48,7 @@ SUBDIRS :=  \
 ../src/application_related/screens \
 ../src/hardware_related \
 ../src/hardware_related/buttons \
+../src/hardware_related/buttons/ButtonEventNotifier \
 ../src/hardware_related/leds \
 ../src/hardware_related/adc \
 ../src/hardware_related/eeprom \
@@ -62,6 +64,8 @@ C_SRCS +=  \
 ../src/application_related/Screens.cpp \
 ../src/application_related/ScreenSwitcher.cpp \
 ../src/application_related/system.cpp \
+../src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.cpp \
+../src/hardware_related/buttons/ButtonReader.cpp \
 ../src/hardware_related/leds/LEDController.cpp \
 ../src/hardware_related/timer/Timer.cpp \
 ../src/timer_calibration.c \
@@ -87,6 +91,8 @@ src/application_related/Screens.o \
 src/application_related/ScreenSwitcher.o \
 src/application_related/system.o \
 src/hardware_related/adc/adc_utilities.o \
+src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.o \
+src/hardware_related/buttons/ButtonReader.o \
 src/hardware_related/buttons/button_multiplexing.o \
 src/hardware_related/eeprom/eeprom_utilities.o \
 src/hardware_related/leds/charlieplexing.o \
@@ -104,6 +110,8 @@ src/application_related/Screens.o \
 src/application_related/ScreenSwitcher.o \
 src/application_related/system.o \
 src/hardware_related/adc/adc_utilities.o \
+src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.o \
+src/hardware_related/buttons/ButtonReader.o \
 src/hardware_related/buttons/button_multiplexing.o \
 src/hardware_related/eeprom/eeprom_utilities.o \
 src/hardware_related/leds/charlieplexing.o \
@@ -121,6 +129,8 @@ src/application_related/Screens.d \
 src/application_related/ScreenSwitcher.d \
 src/application_related/system.d \
 src/hardware_related/adc/adc_utilities.d \
+src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.d \
+src/hardware_related/buttons/ButtonReader.d \
 src/hardware_related/buttons/button_multiplexing.d \
 src/hardware_related/eeprom/eeprom_utilities.d \
 src/hardware_related/leds/charlieplexing.d \
@@ -138,6 +148,8 @@ src/application_related/Screens.d \
 src/application_related/ScreenSwitcher.d \
 src/application_related/system.d \
 src/hardware_related/adc/adc_utilities.d \
+src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.d \
+src/hardware_related/buttons/ButtonReader.d \
 src/hardware_related/buttons/button_multiplexing.d \
 src/hardware_related/eeprom/eeprom_utilities.d \
 src/hardware_related/leds/charlieplexing.d \
@@ -191,6 +203,20 @@ src/application_related/ScreenSwitcher.o: ../src/application_related/ScreenSwitc
 	
 
 src/application_related/system.o: ../src/application_related/system.cpp
+	@echo Building file: $<
+	@echo Invoking: AVR8/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-g++.exe$(QUOTE) -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\include"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -mmcu=attiny84a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\gcc\dev\attiny84a" -c -std=c++11 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.o: ../src/hardware_related/buttons/ButtonEventNotifier/ButtonEventNotifier.cpp
+	@echo Building file: $<
+	@echo Invoking: AVR8/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-g++.exe$(QUOTE) -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\include"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -mmcu=attiny84a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\gcc\dev\attiny84a" -c -std=c++11 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+src/hardware_related/buttons/ButtonReader.o: ../src/hardware_related/buttons/ButtonReader.cpp
 	@echo Building file: $<
 	@echo Invoking: AVR8/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-g++.exe$(QUOTE) -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\include"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -mmcu=attiny84a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATtiny_DFP\1.10.348\gcc\dev\attiny84a" -c -std=c++11 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

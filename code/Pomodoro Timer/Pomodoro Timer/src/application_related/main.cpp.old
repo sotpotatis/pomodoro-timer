@@ -44,8 +44,8 @@
 
 
 
-	// Store a numeric counter for each button that, for each reading: counts up (+1) if the ADC detects a voltage reading mapped to that button.
-	// It counts down (-1) for all buttons that the ADC are not mapped to.
+	// It counts down (-1) for all buttons that the ADC are no	// Store a numeric counter for each button that, for each reading: counts up (+1) if the ADC detects a voltage reading mapped to that button.
+t mapped to.
 	uint8_t button_counts[5] = {
 	  0,
 	  0,
@@ -95,7 +95,7 @@
 	  // Set up a timer in CTC mode, and generate interrupts
 	  // every 1ms. Enable output compare pin on OC0A pin (PB2)
 	  set_pin_states(4, 1, 0);
-	  set_up_timer_in_ctc_mode(1, TICKS_PER_MS, TIMER_PRESCALER_VALUE, 1);a
+	  set_up_timer_in_ctc_mode(1, TICKS_PER_MS, TIMER_PRESCALER_VALUE, 1);
 	  // Ensure all pins used for LED Charlieplexing are inputs.
 	  turn_off_all_charlieplexed_leds();
 	  sei();
@@ -171,7 +171,7 @@
 			if (!latest_adc_sample_checked) {
 				// No need to use a local copy of latest_adc_sample here as the ISR only updates it
 				// when latest_adc_sample_checked=1.
-			 uint8_t current_adc_button = get_current_adc_button(latest_adc_sample);
+			uint8_t current_adc_button = get_current_adc_button(latest_adc_sample);
 			update_button_states(button_counts, debounced_counts, button_debounced, button_tapped, button_held, current_adc_button);
 			  // Visually show on my LEDs what button that was detected as pressed
 			  for (int i = 0; i < 5; i++) {
