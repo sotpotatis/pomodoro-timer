@@ -1,6 +1,7 @@
 #pragma once
-// NOTE that the underlying implementation (see src/) needs to change if this number increases.
-const uint8_t NUMBER_OF_CHARLIEPLEXED_LEDS = 15;
+#include "../../software_constants.h"
+#include <stdint.h>
+
 extern "C" {
 	// NOTE turn_on_charlieplexed_led will not only turn on the LED with the led_number, 
 	// it will also turn off any other LED that might be turned on (only 1 LED is lit at a time).

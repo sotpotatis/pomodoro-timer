@@ -7,7 +7,7 @@
 
 struct ButtonEventHandler {
 	public:
-		virtual void notify_about_button_press(const Button& pressed_button, const Duration& pressing_duration) = 0;
+		virtual void notify_about_button_press(Button pressed_button, Duration pressing_duration) = 0;
 	
 		// Note: This will also disable moving (see Screen.hpp)
 		ButtonEventHandler(const ButtonEventHandler&) = delete;

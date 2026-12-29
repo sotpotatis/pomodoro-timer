@@ -122,6 +122,7 @@
         <avrgcc.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcc.compiler.optimization.AllocateBytesNeededForEnum>
         <avrgcc.compiler.optimization.DebugLevel>Default (-g2)</avrgcc.compiler.optimization.DebugLevel>
         <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
+        <avrgcc.compiler.miscellaneous.Verbose>True</avrgcc.compiler.miscellaneous.Verbose>
         <avrgcccpp.compiler.general.ChangeDefaultCharTypeUnsigned>True</avrgcccpp.compiler.general.ChangeDefaultCharTypeUnsigned>
         <avrgcccpp.compiler.general.ChangeDefaultBitFieldUnsigned>True</avrgcccpp.compiler.general.ChangeDefaultBitFieldUnsigned>
         <avrgcccpp.compiler.symbols.DefSymbols>
@@ -139,7 +140,8 @@
         <avrgcccpp.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcccpp.compiler.optimization.AllocateBytesNeededForEnum>
         <avrgcccpp.compiler.optimization.DebugLevel>Default (-g2)</avrgcccpp.compiler.optimization.DebugLevel>
         <avrgcccpp.compiler.warnings.AllWarnings>True</avrgcccpp.compiler.warnings.AllWarnings>
-        <avrgcccpp.compiler.miscellaneous.OtherFlags>-std=c++11</avrgcccpp.compiler.miscellaneous.OtherFlags>
+        <avrgcccpp.compiler.miscellaneous.OtherFlags>-std=c++11 -H</avrgcccpp.compiler.miscellaneous.OtherFlags>
+        <avrgcccpp.compiler.miscellaneous.Verbose>True</avrgcccpp.compiler.miscellaneous.Verbose>
         <avrgcccpp.linker.libraries.Libraries>
           <ListValues>
             <Value>libm</Value>
@@ -155,6 +157,12 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="include\application_related\array_search_utilities.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\scales.hpp">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="include\application_related\Screen.hpp">
       <SubType>compile</SubType>
     </Compile>
@@ -164,10 +172,25 @@
     <Compile Include="include\application_related\Screens.hpp">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="include\application_related\screens\StartupScreen.hpp">
+    <Compile Include="include\application_related\screens\settings\FineTuneScreen.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\screens\settings\SettingValueIndicator.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\screens\settings\TimerSettingScreen.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\screens\StartupAnimationScreen.hpp">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="include\application_related\System.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\TimerSettings.hpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\application_related\ValueChange.hpp">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="include\hardware_constants.h">
@@ -203,7 +226,13 @@
     <Compile Include="include\hardware_related\leds\charlieplexing.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="include\hardware_related\leds\LEDNames.hpp">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="include\hardware_related\pins\pin_utilities.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="include\hardware_related\PowerState.hpp">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="include\hardware_related\timer\TimerNotifiable.hpp">
@@ -224,7 +253,13 @@
     <Compile Include="src\application_related\main.cpp.old">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="src\application_related\screens\StartupScreen.cpp">
+    <Compile Include="src\application_related\screens\settings\SettingValueIndicator.cpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="src\application_related\screens\settings\TimerSettingScreen.cpp">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="src\application_related\screens\StartupAnimationScreen.cpp">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="src\application_related\Screens.cpp">
@@ -276,6 +311,7 @@
   <ItemGroup>
     <Folder Include="include" />
     <Folder Include="include\application_related\screens" />
+    <Folder Include="include\application_related\screens\settings" />
     <Folder Include="include\hardware_related" />
     <Folder Include="include\hardware_related\buttons" />
     <Folder Include="include\hardware_related\buttons\ButtonEventNotifier" />
@@ -287,6 +323,7 @@
     <Folder Include="include\application_related" />
     <Folder Include="src" />
     <Folder Include="src\application_related\screens" />
+    <Folder Include="src\application_related\screens\settings" />
     <Folder Include="src\hardware_related" />
     <Folder Include="src\hardware_related\buttons" />
     <Folder Include="src\hardware_related\buttons\ButtonEventNotifier" />

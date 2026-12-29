@@ -4,11 +4,11 @@
 #include "ScreenSwitcher.hpp"
 
 struct System {
-private:
-	LEDController led_controller;
-	ScreenSwitcher screen_controller;
-public:
-	System();
-	LEDController& get_led_controller();
-	ScreenSwitcher& get_screen_controller();
+	private:
+		LEDController led_controller;
+		ScreenSwitcher screen_controller;
+	public:
+		System();
+		LEDController& get_led_controller();
+		ScreenSwitcher& get_screen_controller();
 };

@@ -4,7 +4,11 @@
 
 src\application_related\main.cpp
 
-src\application_related\screens\StartupScreen.cpp
+src\application_related\screens\settings\SettingValueIndicator.cpp
+
+src\application_related\screens\settings\TimerSettingScreen.cpp
+
+src\application_related\screens\StartupAnimationScreen.cpp
 
 src\application_related\Screens.cpp
 
